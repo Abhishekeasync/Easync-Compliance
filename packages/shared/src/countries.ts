@@ -1,3 +1,5 @@
+import { getCountryCallingCode, isSupportedCountry } from "libphonenumber-js";
+
 const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 /** ISO 3166-1 alpha-2 assigned codes, plus Kosovo (XK). */
@@ -60,4 +62,8 @@ export const countryNames = countries.map((country) => country.name);
 
 export function isCountryCode(value: string): value is Country["code"] {
   return countryCodeSet.has(value);
+}
+
+export function getDialCode(code: string): string {
+  return isSupportedCountry(code) ? `+${getCountryCallingCode(code)}` : "";
 }
