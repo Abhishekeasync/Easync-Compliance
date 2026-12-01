@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// Need and industry are VARCHAR. Allowed values are enforced by the shared Zod schema.
+/// The industry "Other" rule is a CHECK in the SQL migration, because Prisma cannot express it.
+model Lead {
+  id            String   @id @default(uuid()) @db.Char(36)
+  clientEventId String   @unique @map("client_event_id") @db.VarChar(36)
+  name          String   @db.VarChar(200)
+  email         String   @db.VarChar(320)
+  designation   String   @db.VarChar(200)
+  company       String   @db.VarChar(200)
+  country       String   @db.Char(2)
+  phoneE164     String?  @map("phone_e164") @db.VarChar(20)
+  need          String   @db.VarChar(160)
+  industry      String?  @db.VarChar(80)
+  industryOther String?  @map("industry_other") @db.VarChar(200)
+  utmSource     String?  @map("utm_source") @db.VarChar(255)
+  utmMedium     String?  @map("utm_medium") @db.VarChar(255)
+  utmCampaign   String?  @map("utm_campaign") @db.VarChar(255)
+  utmTerm       String?  @map("utm_term") @db.VarChar(255)
+  utmContent    String?  @map("utm_content") @db.VarChar(255)
+  gclid         String?  @db.VarChar(255)
+  fbclid        String?  @db.VarChar(255)
+  referrer      String?  @db.VarChar(2048)
+  landingUrl    String?  @map("landing_url") @db.VarChar(2048)
+  ipHash        String?  @map("ip_hash") @db.Char(64)
+  flags         Json     @default(dbgenerated("(JSON_OBJECT())"))
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  jobs          Job[]
+
+  @@index([email, createdAt])
+  @@map("lead")
+}
+
+model Job {
+  id        String    @id @default(uuid()) @db.Char(36)
+  leadId    String    @map("lead_id") @db.Char(36)
+  lead      Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type      String    @db.VarChar(32)
+  status    String    @default("PENDING") @db.VarChar(16)
+  attempts  Int       @default(0)
+  runAt     DateTime  @map("run_at")
+  lockedAt  DateTime? @map("locked_at")
+  lastError String?   @map("last_error") @db.Text
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@unique([leadId, type])
+  @@index([status, runAt])
+  @@index([status, lockedAt])
+  @@map("job")
+}

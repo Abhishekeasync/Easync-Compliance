@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.0
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=caching_sha2_password
+    environment:
+      MYSQL_DATABASE: easync
+      MYSQL_USER: easync
+      MYSQL_PASSWORD: easync
+      MYSQL_ROOT_PASSWORD: root
+    # The app uses the local MySQL80 instance on 3306. This container is only a spare copy.
+    ports:
+      - "3308:3306"
+    volumes:
+      - easync_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ueasync", "-peasync"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  easync_mysql:

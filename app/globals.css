@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+}
+/* scroll-behavior: smooth is intentionally omitted — Lenis handles smooth scrolling */
