@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "One CA-led team for your India entity, from structure to incorporation to yearly compliance.",
   },
   icons: {
-    icon: "/logo/logo.png",
+    icon: "/logo/easync-compliances-black.png",
   },
 };
 

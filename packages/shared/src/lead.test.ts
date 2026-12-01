@@ -12,7 +12,7 @@ const valid = {
   country: "US",
   industry: "",
   industryOther: "",
-  need: "Set up an LLP",
+  need: "India Entry Services",
 };
 
 function messages(input: Record<string, string>) {
@@ -29,12 +29,11 @@ function messages(input: Record<string, string>) {
 describe("option lists", () => {
   it("keeps the exact need and industry labels", () => {
     expect(needs).toEqual([
-      "Set up a subsidiary (Private Limited)",
-      "Set up an LLP",
-      "Branch, liaison or project office",
-      "Registrations or licences only",
-      "Compliance for an existing Indian entity",
-      "Not sure yet, need advice",
+      "India Entry Services",
+      "Corporate Governance",
+      "Corporate, Commercial & Transaction Advisory",
+      "Tax, Accounting & Assurance",
+      "Due Diligence",
     ]);
     expect(industries).toContain(INDUSTRY_OTHER);
     expect(industries).not.toContain("other");
@@ -61,7 +60,7 @@ describe("leadFormSchema", () => {
       company: "Acme",
       phone: null,
       country: "US",
-      need: "Set up an LLP",
+      need: "India Entry Services",
       industry: null,
       industryOther: null,
     });

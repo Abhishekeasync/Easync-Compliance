@@ -23,9 +23,11 @@ export const marqueeItems = [
 export const timelines = ["Within 1 month", "1–3 months", "3–6 months", "Just exploring"] as const;
 
 export const proof = [
-  "Led by practising Chartered Accountants",
+  "Led by CAs, Lawyers and Professionals",
   "FEMA & RBI-compliant setup",
   "One team for setup and compliance",
+  "Expert Team for Setup and Compliance",
+  "Dedicated Team for Your Setup",
 ] as const;
 
 export const stats = [
@@ -120,18 +122,42 @@ export const audiences = [
 ] as const;
 
 export const steps = [
-  { n: "1", title: "Strategy call", body: "We understand your plans and recommend the right structure and ownership.", delay: 1 },
-  { n: "2", title: "Documents", body: "We send a simple checklist and guide you on notarising and apostilling US documents.", delay: 2 },
-  { n: "3", title: "Name & digital signatures", body: "We reserve your company name and obtain digital signatures for directors.", delay: 3 },
-  { n: "4", title: "Incorporation", body: "We file with the Ministry of Corporate Affairs to register your Indian entity.", delay: 4 },
-  { n: "5", title: "Registrations", body: "PAN, TAN, GST and any licences your business needs to operate.", delay: 5 },
-  { n: "6", title: "FDI reporting & beyond", body: "RBI reporting on your investment, then annual filings, tax and accounting.", delay: 5 },
+  {
+    n: "1",
+    title: "Legal Structure",
+    body: "We understand your plans and recommend the right entity type, ownership and sector approach for India.",
+    delay: 1,
+  },
+  {
+    n: "2",
+    title: "Documentation / Strategic Discussions",
+    body: "We align on structure and timing with your team, then guide you through checklists, notarisation and apostille for US documents.",
+    delay: 2,
+  },
+  {
+    n: "3",
+    title: "Incorporation",
+    body: "We reserve your company name, obtain digital signatures and file with the Ministry of Corporate Affairs to register your Indian entity.",
+    delay: 3,
+  },
+  {
+    n: "4",
+    title: "Supporting Registrations",
+    body: "PAN, TAN, GST and any licences your business needs to operate.",
+    delay: 4,
+  },
+  {
+    n: "5",
+    title: "FDI Reporting and Beyond",
+    body: "RBI reporting on your investment, then annual filings, tax and accounting.",
+    delay: 5,
+  },
 ] as const;
 
 export const entities = [
   {
     tag: "MOST CHOSEN",
-    title: "Wholly owned subsidiary",
+    title: "Company / WOS",
     body: "An Indian Private Limited company owned by your parent company. Can hire, invoice and operate fully.",
     best: "Building a team or running full operations in India",
     featured: true,
@@ -225,40 +251,45 @@ export const services: ServiceTab[] = [
   {
     id: "p1",
     num: "01",
-    title: "Entity Setup & Registrations",
-    blurb: "Incorporation, registrations, licences",
+    title: "India Entry Services",
+    blurb: "Setup, compliance, legal and FDI",
     focus: "CORE SERVICE",
     description:
-      "We establish your legal entity in India and complete every mandatory registration, so you can open a bank account, hire and invoice.",
+      "From choosing the structure through incorporation, registrations and foreign-investment reporting, so your India entity is formed and compliant from day one.",
     image: "/images/svc-1.jpg",
     alt: "Business documents and planning",
     groups: [
       {
-        title: "Business entity setup",
+        title: "Business Setup",
         items: [
           "Private Limited Company, LLP & OPC incorporation",
           "Partnership firm & sole proprietorship setup",
-          "Charitable trusts & non-profit companies",
-          "Post-incorporation compliance",
+          "DSC, PAN, TAN & GST registrations",
+          "Startup India, MSME, IEC & sector licences",
         ],
       },
       {
-        title: "Government & startup registrations",
+        title: "Cross-Border Compliance",
         items: [
-          "Startup India & MSME / Udyam registration",
-          "Digital Signature Certificates (DSC)",
-          "PAN, TAN & GST registrations",
-          "Tax registrations for non-profits",
+          "RBI reporting & annual FLA returns",
+          "FEMA compliance reviews & filings",
+          "External Commercial Borrowing (ECB) compliance",
         ],
       },
       {
-        title: "Trade & industry licensing",
+        title: "Legal Services",
         items: [
-          "Import Export Code (IEC)",
-          "FSSAI food licensing",
-          "Trade licence and Shops & Establishment registration",
-          "Professional tax & sectoral approvals",
-          "Labour law compliance",
+          "Investment agreements (SHA, SSA, SPA)",
+          "Founder, employment & vendor contracts",
+          "Trademark filing & IP portfolio support",
+        ],
+      },
+      {
+        title: "FDI and ODI",
+        items: [
+          "FDI structuring & inbound compliance",
+          "FC-GPR, FC-TRS & FIRMS portal reporting",
+          "ODI advisory & outbound filings",
         ],
       },
     ],
@@ -266,64 +297,24 @@ export const services: ServiceTab[] = [
   {
     id: "p2",
     num: "02",
-    title: "Cross-Border, Legal & IP",
-    heading: "Cross-Border, Legal & Intellectual Property",
-    blurb: "FDI, FEMA, contracts, trademarks",
-    description:
-      "The foreign-investment filings, agreements and IP protection that a foreign-owned Indian company needs.",
-    image: "/images/svc-2.jpg",
-    alt: "Business meeting",
-    groups: [
-      {
-        title: "Cross-border investments",
-        items: [
-          "FDI structuring & inbound compliance",
-          "FC-GPR, FC-TRS & annual FLA returns",
-          "RBI reporting, FEMA compliance & ODI advisory",
-          "External Commercial Borrowing compliance",
-          "Outbound investments",
-        ],
-      },
-      {
-        title: "Contracts & agreements",
-        items: [
-          "Investment agreements (SHA, SSA, SPA)",
-          "Founder & commercial contracts",
-          "Joint venture, LLP & partnership agreements",
-          "Non-disclosure agreements",
-          "Employment, vendor & service agreements",
-        ],
-      },
-      {
-        title: "Intellectual property",
-        items: [
-          "Trademark search, filing & portfolio management",
-          "Trademark objections, oppositions & rectification",
-          "Copyright registration & patent assistance",
-        ],
-      },
-    ],
-  },
-  {
-    id: "p3",
-    num: "03",
-    title: "Corporate Governance & Secretarial",
+    title: "Corporate Governance",
     blurb: "ROC filings, boards, records",
-    description: "Keep your Indian company in good standing with the Registrar of Companies, every year.",
+    description:
+      "Keep your Indian company in good standing with the Registrar of Companies, with board records and secretarial filings handled year-round.",
     image: "/images/svc-3.jpg",
     alt: "Professionals reviewing documents",
     groups: [
       {
-        title: "Annual compliance & MCA filings",
+        title: "Annual ROC & MCA filings",
         items: [
           "Annual ROC filings (AOC-4, MGT-7/7A)",
-          "Director KYC (DIR-3)",
+          "Director KYC (DIR-3 KYC)",
           "DPT-3, ADT-1 & MSME-1 returns",
           "Filing special resolutions with ROC",
         ],
       },
       {
-        title: "Secretarial & board management",
+        title: "Secretarial & board records",
         items: [
           "Board meeting & AGM support",
           "Dematerialisation of shares",
@@ -335,9 +326,47 @@ export const services: ServiceTab[] = [
         title: "Corporate lifecycle changes",
         items: [
           "Director appointment & resignation",
-          "Capital alteration & shareholding updates",
+          "Capital alteration & share transfers",
           "Registered office change",
-          "Company closure & strike-off",
+          "Company strike-off & closure",
+        ],
+      },
+    ],
+  },
+  {
+    id: "p3",
+    num: "03",
+    title: "Corporate, Commercial & Transaction Advisory",
+    blurb: "M&A, restructuring, commercial deals",
+    description:
+      "Advisory for growth-stage deals, entity changes and commercial arrangements as your India business scales.",
+    image: "/images/svc-2.jpg",
+    alt: "Business meeting",
+    groups: [
+      {
+        title: "M&A and corporate deals",
+        items: [
+          "Mergers, acquisitions & takeover advisory",
+          "Quality of earnings reports",
+          "Deal structuring & tax optimization",
+          "Post-transaction integration",
+        ],
+      },
+      {
+        title: "Restructuring & conversions",
+        items: [
+          "Company & LLP conversions",
+          "Partnership to LLP / Private Limited",
+          "Capital & shareholding reorganisation",
+          "NCLT approval assistance",
+        ],
+      },
+      {
+        title: "Commercial & shareholder agreements",
+        items: [
+          "Shareholder & subscription agreements",
+          "Commercial, vendor & service contracts",
+          "Valuation certificates (DCF / NAV)",
         ],
       },
     ],
@@ -353,31 +382,30 @@ export const services: ServiceTab[] = [
     alt: "Accounting and financial planning",
     groups: [
       {
-        title: "Direct tax & advisory",
+        title: "Direct tax & transfer pricing",
         items: [
           "Income tax returns, TDS & TCS filings",
           "Corporate tax planning & advance tax",
-          "Tax audit",
-          "Transfer pricing documentation & audit",
-          "Assessments, notices, scrutiny & appeals",
+          "Tax audit & assessments",
+          "Transfer pricing study & documentation",
         ],
       },
       {
         title: "Indirect tax (GST)",
         items: [
-          "GST registration & regular filings",
-          "GST annual return",
-          "Input tax credit reconciliation",
-          "GST refund facilitation",
-          "E-way bill & e-invoicing advisory",
+          "GST registration & regular monthly filings",
+          "GST annual return & reconciliation",
+          "Input tax credit optimization",
+          "Export refunds & LUT filing",
         ],
       },
       {
-        title: "Accounting & audit",
+        title: "Accounting & assurance",
         items: [
-          "Bookkeeping, financial statements & reporting",
-          "Statutory audit",
-          "Internal, management, stock & cost audits",
+          "Bookkeeping & financial statements",
+          "Statutory audit coordination",
+          "Internal, stock & management reviews",
+          "US parent reporting packages",
         ],
       },
     ],
@@ -385,38 +413,46 @@ export const services: ServiceTab[] = [
   {
     id: "p5",
     num: "05",
-    title: "Transactions & Restructuring",
-    heading: "Transactions, Restructuring & Due Diligence",
-    blurb: "M&A, conversions, valuation",
-    description: "Support for deals, conversions, valuations and due diligence as your India business grows.",
+    title: "Due Diligence",
+    blurb: "Legal, secretarial, tax and financial reviews",
+    description:
+      "Structured diligence for investments, acquisitions and lender requests, across legal, secretarial, tax and financial workstreams.",
     image: "/images/svc-5.jpg",
     alt: "Handshake after a business deal",
     groups: [
       {
-        title: "M&A and corporate deals",
+        title: "Legal Due Diligence",
         items: [
-          "Mergers, acquisitions & takeover advisory",
-          "Quality of earnings reports",
-          "Deal structuring",
-          "Post-transaction integration",
+          "Material contracts & commercial terms",
+          "Litigation, disputes & regulatory notices",
+          "Corporate authorisations & licences",
+          "IP ownership, encumbrances & filings",
         ],
       },
       {
-        title: "Restructuring & conversions",
+        title: "Corporate Secretarial Due Diligence",
         items: [
-          "Company & LLP conversions",
-          "Partnership to LLP or Private Limited",
-          "LLP to Private Limited; Private to Public Limited",
-          "Capital & shareholding reorganisation",
-          "NCLT approval assistance",
+          "ROC & MCA filing history",
+          "Statutory registers & board records",
+          "Shareholding, cap table & transfer trail",
+          "Secretarial compliance & pending actions",
         ],
       },
       {
-        title: "Valuation & due diligence",
+        title: "Tax Due Diligence",
         items: [
-          "Valuation certificates & reports",
-          "Financial modelling & valuation advisory",
-          "Financial, tax, secretarial & legal due diligence",
+          "Income tax, TDS & GST return review",
+          "Transfer pricing & related-party transactions",
+          "Open assessments, notices & disputes",
+        ],
+      },
+      {
+        title: "Financial Due Diligence",
+        items: [
+          "Historical financials & management accounts",
+          "Quality of earnings & normalisation",
+          "Working capital & debt-like items",
+          "Investor-ready financial models",
         ],
       },
     ],
@@ -490,20 +526,20 @@ export const team = [
     body: "Rahul handles the tax registrations and RBI reporting that come once the company exists, and keeps what is filed, pending and due next in plain English.",
   },
   {
-    name: "Shefali Teotia",
-    role: "Company Secretary",
-    badge: "CS",
+    name: "CA Shefali Teotia",
+    role: "Corporate Secretarial / Corporate Lawyer",
+    badge: "CA",
     image: "/images/team/shefali.jpg",
-    alt: "Shefali Teotia, Company Secretary",
+    alt: "CA Shefali Teotia, Corporate Secretarial / Corporate Lawyer",
     title: "Company law, kept current",
     body: "Shefali looks after governance and secretarial work: board records, statutory registers and the company-law filings a foreign parent has to stay on top of.",
   },
   {
-    name: "Kunal Teotia",
-    role: "Company Secretary",
+    name: "Kunal",
+    role: "Corporate Secretarial / Corporate Lawyer",
     badge: "CS",
     image: "/images/team/kunal.jpg",
-    alt: "Kunal Teotia, Company Secretary",
+    alt: "Kunal, Corporate Secretarial / Corporate Lawyer",
     title: "The secretarial calendar",
     body: "Kunal runs the company-law filings and the annual secretarial compliance, so the deadlines sit with the same desk that set the entity up.",
   },
@@ -560,11 +596,11 @@ export const footer = {
     {
       title: "Services",
       links: [
-        { href: "#services", label: "Entity setup & registrations" },
-        { href: "#services", label: "FDI, FEMA & legal" },
-        { href: "#services", label: "Governance & secretarial" },
-        { href: "#services", label: "Tax & accounting" },
-        { href: "#services", label: "Transactions" },
+        { href: "#services", label: "India entry services" },
+        { href: "#services", label: "Corporate governance" },
+        { href: "#services", label: "Transaction advisory" },
+        { href: "#services", label: "Tax, accounting & assurance" },
+        { href: "#services", label: "Due diligence" },
       ],
     },
     {

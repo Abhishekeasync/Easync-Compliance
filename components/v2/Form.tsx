@@ -9,6 +9,18 @@ import { readAttribution } from "@/lib/attribution";
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 
+const initialValues = {
+  name: "",
+  email: "",
+  designation: "",
+  company: "",
+  phone: "",
+  country: "",
+  industry: "",
+  industryOther: "",
+  need: "",
+};
+
 const control =
   "w-full min-w-0 rounded-2xl border bg-[#f0f0f0] px-3.5 py-3 text-[0.95rem] leading-normal font-normal text-[#111111] outline-none";
 
@@ -31,17 +43,7 @@ export function Form({
   const clientEventId = useRef("");
   const lock = useRef(false);
   const honeypotRef = useRef<HTMLInputElement>(null);
-  const [values, setValues] = useState({
-    name: "",
-    email: "",
-    designation: "",
-    company: "",
-    phone: "",
-    country: "",
-    industry: "",
-    industryOther: "",
-    need: "",
-  });
+  const [values, setValues] = useState(initialValues);
 
   const parsed = leadFormSchema.safeParse(values);
 
@@ -99,6 +101,9 @@ export function Form({
 
       if ((response.status === 201 || response.status === 200) && payload?.id) {
         stored = true;
+        setOk(true);
+        setTried(false);
+        setValues(initialValues);
         return;
       }
       if (response.status === 422 && payload?.error?.fields) {
@@ -116,7 +121,6 @@ export function Form({
       if (!stored) lock.current = false;
       setSubmitting(false);
     }
-    if (stored) setOk(true);
   }
 
   const columns = compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2";

@@ -174,7 +174,8 @@
 
 .v2-roadmap-track {
   --wheel: 0;
-  height: calc(100dvh * 11);
+  --roadmap-scroll: 10;
+  height: calc(100dvh * var(--roadmap-scroll));
 }
 
 .v2-roadmap-entry {

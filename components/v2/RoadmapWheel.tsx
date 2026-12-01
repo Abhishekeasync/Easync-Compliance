@@ -8,8 +8,11 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/v2-gsap";
 import { steps } from "@/lib/content";
 
 const STEP = 40;
-const TURN = (steps.length - 1) * STEP;
-const tones = ["#f0f0f0", "#f0f0f0", "#f0f0f0", "#f0f0f0", "#f0f0f0", "#f0f0f0"];
+const STOPS = steps.length - 1;
+const TURN = STOPS * STEP;
+/** Scroll distance while pinned: 11× viewport for 6 steps → 6 + (steps − 1). */
+const TRACK_SCROLL_VH = 6 + STOPS;
+const tones = ["#f0f0f0", "#f0f0f0", "#f0f0f0", "#f0f0f0", "#f0f0f0"];
 
 export function RoadmapWheel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -25,7 +28,7 @@ export function RoadmapWheel() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const wheel = track.querySelector<HTMLElement>(".v2-roadmap-wheel");
-        const stops = steps.length - 1;
+        const stops = STOPS;
         const idle = 1400;
         const pass = 0.48;
         let timer = 0;
@@ -157,7 +160,11 @@ export function RoadmapWheel() {
   );
 
   return (
-    <div ref={trackRef} className="v2-roadmap-track">
+    <div
+      ref={trackRef}
+      className="v2-roadmap-track"
+      style={{ ["--roadmap-scroll" as string]: TRACK_SCROLL_VH }}
+    >
       <div className="v2-roadmap-entry" aria-hidden="true" />
       <div className="v2-roadmap-pin">
         <div className="v2-roadmap-wheel">

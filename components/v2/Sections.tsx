@@ -250,8 +250,8 @@ export function FinalCta() {
             </a>
           </p>
         </div>
-        <div data-motion className="rounded-[28px] border border-[#111111] bg-[#f0f0f0] p-6 sm:p-8">
-          <Form id="consult-end" fieldPrefix="end" />
+        <div data-motion className="v2-hero-panel p-6 sm:p-8 lg:p-9">
+          <Form id="consult-end" fieldPrefix="end" elevated />
         </div>
       </div>
     </section>
@@ -264,7 +264,13 @@ export function Footer() {
       <ScrollReveal className="mx-auto grid w-full max-w-[1180px] gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div data-motion>
           <a href="#top" aria-label="Easync Compliances home" className="inline-flex no-underline">
-            <Image src="/logo/logo.png" alt="Easync Compliances" width={213} height={179} className="h-14 w-auto" />
+            <Image
+              src="/logo/easync-compliances-black.png"
+              alt="Easync Compliances"
+              width={2000}
+              height={2000}
+              className="h-14 w-auto"
+            />
           </a>
           <p className="mt-4 mb-0 max-w-[28ch] text-base leading-relaxed text-[#111111]">{footer.blurb}</p>
         </div>

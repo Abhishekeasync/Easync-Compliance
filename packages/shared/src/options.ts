@@ -1,10 +1,9 @@
 export const needs = [
-  "Set up a subsidiary (Private Limited)",
-  "Set up an LLP",
-  "Branch, liaison or project office",
-  "Registrations or licences only",
-  "Compliance for an existing Indian entity",
-  "Not sure yet, need advice",
+  "India Entry Services",
+  "Corporate Governance",
+  "Corporate, Commercial & Transaction Advisory",
+  "Tax, Accounting & Assurance",
+  "Due Diligence",
 ] as const;
 
 export const industries = [
