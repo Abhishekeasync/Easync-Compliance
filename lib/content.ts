@@ -459,6 +459,27 @@ export const services: ServiceTab[] = [
   },
 ];
 
+export const serviceSlugs = [
+  { slug: "india-entry-services", id: "p1" },
+  { slug: "corporate-governance", id: "p2" },
+  { slug: "transaction-advisory", id: "p3" },
+  { slug: "tax-accounting-assurance", id: "p4" },
+  { slug: "due-diligence", id: "p5" },
+] as const;
+
+export type ServiceSlug = (typeof serviceSlugs)[number]["slug"];
+
+export function getServiceBySlug(slug: string): ServiceTab | undefined {
+  const entry = serviceSlugs.find((s) => s.slug === slug);
+  if (!entry) return undefined;
+  return services.find((s) => s.id === entry.id);
+}
+
+export function getServicePathById(id: string): string | undefined {
+  const entry = serviceSlugs.find((s) => s.id === id);
+  return entry ? `/services/${entry.slug}` : undefined;
+}
+
 export const reasons = [
   {
     icon: "building",
@@ -526,16 +547,16 @@ export const team = [
     body: "Rahul handles the tax registrations and RBI reporting that come once the company exists, and keeps what is filed, pending and due next in plain English.",
   },
   {
-    name: "CA Shefali Teotia",
+    name: "Shefali Teotia",
     role: "Corporate Secretarial / Corporate Lawyer",
     badge: "CA",
     image: "/images/team/shefali.jpg",
-    alt: "CA Shefali Teotia, Corporate Secretarial / Corporate Lawyer",
+    alt: "Shefali Teotia, Corporate Secretarial / Corporate Lawyer",
     title: "Company law, kept current",
     body: "Shefali looks after governance and secretarial work: board records, statutory registers and the company-law filings a foreign parent has to stay on top of.",
   },
   {
-    name: "Kunal",
+    name: "Kunal Teotia",
     role: "Corporate Secretarial / Corporate Lawyer",
     badge: "CS",
     image: "/images/team/kunal.jpg",
@@ -596,11 +617,11 @@ export const footer = {
     {
       title: "Services",
       links: [
-        { href: "#services", label: "India entry services" },
-        { href: "#services", label: "Corporate governance" },
-        { href: "#services", label: "Transaction advisory" },
-        { href: "#services", label: "Tax, accounting & assurance" },
-        { href: "#services", label: "Due diligence" },
+        { href: "/services/india-entry-services", label: "India entry services" },
+        { href: "/services/corporate-governance", label: "Corporate governance" },
+        { href: "/services/transaction-advisory", label: "Transaction advisory" },
+        { href: "/services/tax-accounting-assurance", label: "Tax, accounting & assurance" },
+        { href: "/services/due-diligence", label: "Due diligence" },
       ],
     },
     {

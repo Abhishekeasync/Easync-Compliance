@@ -8,6 +8,13 @@ import { RopeLabel } from "@/components/v2/Pill";
 import { readAttribution } from "@/lib/attribution";
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+const CLIENT_EVENT_KEY = "easync_client_event_id";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const initialValues = {
   name: "",
@@ -77,7 +84,21 @@ export function Form({
       return;
     }
 
-    if (!clientEventId.current) clientEventId.current = crypto.randomUUID();
+    if (!clientEventId.current) {
+      try {
+        clientEventId.current = window.sessionStorage.getItem(CLIENT_EVENT_KEY) || "";
+      } catch {
+        // Ignore storage errors.
+      }
+      if (!clientEventId.current) {
+        clientEventId.current = crypto.randomUUID();
+        try {
+          window.sessionStorage.setItem(CLIENT_EVENT_KEY, clientEventId.current);
+        } catch {
+          // Ignore storage errors.
+        }
+      }
+    }
     lock.current = true;
     setSubmitting(true);
     let stored = false;
@@ -101,6 +122,12 @@ export function Form({
 
       if ((response.status === 201 || response.status === 200) && payload?.id) {
         stored = true;
+        window.fbq?.("track", "Lead", {}, { eventID: clientEventId.current });
+        try {
+          window.sessionStorage.removeItem(CLIENT_EVENT_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
         setOk(true);
         setTried(false);
         setValues(initialValues);

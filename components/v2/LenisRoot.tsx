@@ -56,7 +56,9 @@ export function LenisRoot({ children }: { children: ReactNode }) {
       allowNestedScroll: true,
       respectReducedMotion: true, // honours prefers-reduced-motion automatically
       anchors: {
-        offset: -108,
+        // Sections already set scroll-margin-top to clear the fixed nav.
+        // A second offset here stacks on that and stops short of the section.
+        offset: 0,
         duration: 0.85,
         easing: anchorEasing,
       },
