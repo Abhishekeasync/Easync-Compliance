@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { SplitText } from "gsap/SplitText";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/v2-gsap";
 import { mountFeatureIcon } from "./featureIconMotion";
+import { getServicePathById } from "@/lib/content";
+import { PillLink } from "@/components/v2/Pill";
 import { servicesStagesData, getIconSvg, ServiceCardItem, ServiceStage } from "./servicesStagesData";
 
 gsap.registerPlugin(SplitText);
@@ -345,6 +347,7 @@ export function Services() {
         <div className="flex flex-col gap-10 lg:gap-16">
           {servicesStagesData.map((stage: ServiceStage) => {
             const isOpen = !!openStages[stage.id];
+            const serviceHref = getServicePathById(stage.id);
 
             return (
               <div
@@ -377,6 +380,18 @@ export function Services() {
                   <p className="m-0 max-w-[28ch] text-[0.95rem] leading-snug font-medium text-[#111111]/70 font-[family-name:var(--font-v2),sans-serif]">
                     {stage.description}
                   </p>
+
+                  {serviceHref ? (
+                    <div
+                      className="mt-1"
+                      onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => e.stopPropagation()}
+                    >
+                      <PillLink href={serviceHref} className="mt-2">
+                        Learn more
+                      </PillLink>
+                    </div>
+                  ) : null}
 
                   {/* Toggle button for mobile/tablet */}
                   <button

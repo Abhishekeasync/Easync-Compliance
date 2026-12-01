@@ -45,6 +45,16 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   await app.register(cors, { origin: options.corsOrigins });
   await app.register(rateLimit, { global: false });
 
+  app.get("/healthz", async () => ({ ok: true }));
+  app.get("/readyz", async (_request, reply) => {
+    try {
+      await options.prisma.$queryRaw`SELECT 1`;
+      return { ok: true };
+    } catch {
+      return reply.code(503).send({ ok: false });
+    }
+  });
+
   app.setErrorHandler((error, request, reply) => {
     const status = typeof error === "object" && error && "statusCode" in error && typeof error.statusCode === "number"
       ? error.statusCode

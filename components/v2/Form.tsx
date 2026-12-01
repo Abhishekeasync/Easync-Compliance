@@ -1,6 +1,6 @@
 "use client";
 
-import { INDUSTRY_OTHER, industries, leadFormSchema, needs } from "@easync/shared";
+import { getDialCode, INDUSTRY_OTHER, industries, leadFormSchema, needs } from "@easync/shared";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useRef, useState } from "react";
 import { CountrySelect } from "@/components/v2/CountrySelect";
@@ -8,6 +8,13 @@ import { RopeLabel } from "@/components/v2/Pill";
 import { readAttribution } from "@/lib/attribution";
 
 const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+const CLIENT_EVENT_KEY = "easync_client_event_id";
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const initialValues = {
   name: "",
@@ -45,7 +52,11 @@ export function Form({
   const honeypotRef = useRef<HTMLInputElement>(null);
   const [values, setValues] = useState(initialValues);
 
-  const parsed = leadFormSchema.safeParse(values);
+  const dialCode = getDialCode(values.country);
+  const normalizedValues =
+    dialCode && values.phone.trim() === dialCode ? { ...values, phone: "" } : values;
+
+  const parsed = leadFormSchema.safeParse(normalizedValues);
 
   function message(path: string) {
     if (serverFields[path]) return serverFields[path];
@@ -70,14 +81,28 @@ export function Form({
     setTried(true);
     setFormError(null);
 
-    const validation = leadFormSchema.safeParse(values);
+    const validation = leadFormSchema.safeParse(normalizedValues);
     if (!validation.success) return;
     if (!apiBase) {
       setFormError("The consultation form is not configured.");
       return;
     }
 
-    if (!clientEventId.current) clientEventId.current = crypto.randomUUID();
+    if (!clientEventId.current) {
+      try {
+        clientEventId.current = window.sessionStorage.getItem(CLIENT_EVENT_KEY) || "";
+      } catch {
+        // Ignore storage errors.
+      }
+      if (!clientEventId.current) {
+        clientEventId.current = crypto.randomUUID();
+        try {
+          window.sessionStorage.setItem(CLIENT_EVENT_KEY, clientEventId.current);
+        } catch {
+          // Ignore storage errors.
+        }
+      }
+    }
     lock.current = true;
     setSubmitting(true);
     let stored = false;
@@ -88,7 +113,7 @@ export function Form({
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          ...values,
+          ...normalizedValues,
           companyWebsite,
           clientEventId: clientEventId.current,
           attribution,
@@ -101,6 +126,12 @@ export function Form({
 
       if ((response.status === 201 || response.status === 200) && payload?.id) {
         stored = true;
+        window.fbq?.("track", "Lead", {}, { eventID: clientEventId.current });
+        try {
+          window.sessionStorage.removeItem(CLIENT_EVENT_KEY);
+        } catch {
+          // Ignore storage errors.
+        }
         setOk(true);
         setTried(false);
         setValues(initialValues);
@@ -226,7 +257,14 @@ export function Form({
           <CountrySelect
             id={`${fieldPrefix}-country-control`}
             value={values.country}
-            onChange={(code) => update("country", code)}
+            onChange={(code) => {
+              update("country", code);
+              const nextDial = getDialCode(code);
+              const trimmedPhone = values.phone.trim();
+              if (trimmedPhone === "" || (dialCode && trimmedPhone === dialCode)) {
+                update("phone", nextDial ? `${nextDial} ` : "");
+              }
+            }}
             invalid={Boolean(message("country"))}
             className={fieldClass(Boolean(message("country")), elevated)}
           />
