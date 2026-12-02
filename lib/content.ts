@@ -603,7 +603,7 @@ export const faqs = [
 ] as const;
 
 export const footer = {
-  blurb: "Simplifying business compliance, empowering business growth. A Teotia & Co. firm.",
+  blurb: "Simplifying business compliance, empowering business growth.",
   columns: [
     {
       title: "India entry",

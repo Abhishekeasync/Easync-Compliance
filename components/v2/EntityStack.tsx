@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { PillLink } from "@/components/v2/Pill";
 import { entities } from "@/lib/content";
 import { gsap, useGSAP } from "@/lib/v2-gsap";
 
@@ -170,7 +171,6 @@ export function EntityStack() {
             },
           });
           timeline.to(card, { scale: 0.992, transformOrigin: "top center" }, 0);
-          if (veil) timeline.to(veil, { opacity: 0.22 }, 0);
           const active = Boolean(timeline.scrollTrigger?.isActive);
           card.style.willChange = active ? "transform" : "auto";
           if (veil) veil.style.willChange = active ? "opacity" : "auto";
@@ -232,8 +232,8 @@ export function EntityStack() {
     <div ref={listRef} className="v2-entity-stack mx-auto mt-16 flex w-full max-w-[95.625rem] flex-col">
       {entities.map((entity, index) => (
         <div key={entity.title} className="v2-entity-stick max-lg:mb-6" style={{ "--i": index } as React.CSSProperties}>
-        <article className="v2-entity-card relative flex min-h-0 origin-top items-stretch overflow-clip rounded-[clamp(1.75rem,3.8vw,3.75rem)] bg-white shadow-[0_4px_45px_rgba(0,0,0,0.05)] max-lg:flex-col lg:min-h-[36.875rem] lg:gap-[clamp(3rem,7.5vw,7.5rem)]">
-          <div className="flex min-h-0 flex-1 flex-col justify-between self-stretch py-12 pl-10 max-lg:gap-10 max-lg:p-7 sm:pl-14 sm:py-14 lg:py-16 lg:pl-[clamp(3rem,5vw,5rem)]">
+        <article className="v2-entity-card relative flex min-h-0 origin-top items-stretch overflow-clip rounded-[clamp(1.25rem,3.8vw,3.75rem)] bg-white shadow-[0_4px_45px_rgba(0,0,0,0.05)] max-lg:flex-col lg:min-h-[36.875rem] lg:gap-[clamp(3rem,7.5vw,7.5rem)]">
+          <div className="flex min-h-0 flex-1 flex-col justify-between self-stretch py-12 pl-10 max-lg:gap-7 max-lg:p-5 sm:max-lg:p-7 sm:pl-14 sm:py-14 lg:py-16 lg:pl-[clamp(3rem,5vw,5rem)]">
             <div className="flex flex-col gap-4 lg:gap-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-6">
                 <p className="m-0 shrink-0 text-[clamp(1.15rem,1.8vw,1.4rem)] italic leading-none text-[#111111]">
@@ -252,25 +252,27 @@ export function EntityStack() {
               <span className={`v2-entity-tag ${sans} mt-1 inline-flex w-fit overflow-hidden rounded-full border border-[#d5360c]/35 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.04em] text-[#d5360c] uppercase`}>
                 <span className="v2-entity-tag-text inline-block">{entity.tag}</span>
               </span>
+              <ul className="m-0 mt-2 flex list-none flex-col divide-y divide-[#111111]/20 p-0 lg:mt-3">
+                {entity.points.map((point) => (
+                  <li key={point} className={`${sans} flex items-start gap-2.5 py-[0.85rem] text-[0.92rem] font-medium leading-snug text-[#111111] first:pt-0 last:pb-0`}>
+                    <span className="flex h-[1.25lh] shrink-0 items-center" aria-hidden>
+                      <span className="size-[0.45em] bg-[#111111]" />
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="m-0 flex list-none flex-col divide-y divide-[#111111]/20 p-0 max-lg:mt-2">
-              {entity.points.map((point) => (
-                <li key={point} className={`${sans} flex items-start gap-2.5 py-[0.95rem] text-[0.92rem] font-medium leading-snug text-[#111111] first:pt-0 last:pb-0`}>
-                  <span className="flex h-[1.25lh] shrink-0 items-center" aria-hidden>
-                    <span className="size-[0.45em] bg-[#111111]" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="pt-2">
+              <PillLink href="#consult">Talk to an advisor</PillLink>
+            </div>
           </div>
           <div
-            className="flex w-full shrink-0 items-center justify-center self-stretch max-lg:rounded-b-[clamp(1.75rem,3.8vw,3.75rem)] max-lg:px-6 max-lg:py-10 lg:w-[min(49%,30rem)] lg:rounded-r-[clamp(1.75rem,3.8vw,3.75rem)] lg:py-12 lg:pr-6"
+            className="flex w-full shrink-0 items-center justify-center self-stretch max-lg:rounded-b-[clamp(1.25rem,3.8vw,3.75rem)] max-lg:px-5 max-lg:py-8 sm:max-lg:px-6 sm:max-lg:py-10 lg:w-[min(49%,30rem)] lg:rounded-r-[clamp(1.75rem,3.8vw,3.75rem)] lg:py-12 lg:pr-6"
             style={{ backgroundColor: entity.accent }}
           >
             <EntityVisual index={index} />
           </div>
-          <div className="v2-entity-veil pointer-events-none absolute inset-0 rounded-[inherit] bg-[#111111] opacity-0" aria-hidden />
         </article>
         </div>
       ))}

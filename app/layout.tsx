@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Tracking } from "@/components/Tracking";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="m-0 antialiased">
         <Tracking />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );

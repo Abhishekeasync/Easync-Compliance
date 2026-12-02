@@ -1,6 +1,5 @@
 export const legalMeta = {
   company: "Easync Compliances",
-  firm: "Teotia & Co.",
   contactEmail: "[EMAIL]",
   lastUpdated: "1 December 2025",
   jurisdiction: "India",
@@ -18,7 +17,7 @@ export const privacySections: readonly LegalSection[] = [
     id: "overview",
     title: "Overview",
     paragraphs: [
-      `${legalMeta.company} (“we”, “us”, “our”) is operated by ${legalMeta.firm}. We help companies and founders set up and maintain compliance for Indian entities. This privacy policy explains what personal data we collect, how we use it, and the choices you have when you use our website or engage our services.`,
+      `${legalMeta.company} (“we”, “us”, “our”) helps companies and founders set up and maintain compliance for Indian entities. This privacy policy explains what personal data we collect, how we use it, and the choices you have when you use our website or engage our services.`,
       "By using this website or submitting an enquiry, you agree to the practices described here. If you do not agree, please do not use the site or share personal data with us.",
     ],
   },
@@ -98,7 +97,7 @@ export const privacySections: readonly LegalSection[] = [
     id: "contact",
     title: "Contact",
     paragraphs: [
-      `For privacy-related questions or requests, email ${legalMeta.contactEmail} or write to ${legalMeta.company}, ${legalMeta.firm}, ${legalMeta.jurisdiction}.`,
+      `For privacy-related questions or requests, email ${legalMeta.contactEmail} or write to ${legalMeta.company}, ${legalMeta.jurisdiction}.`,
     ],
   },
 ];
@@ -108,7 +107,7 @@ export const termsSections: readonly LegalSection[] = [
     id: "agreement",
     title: "Agreement",
     paragraphs: [
-      `These terms govern your use of the ${legalMeta.company} website (“Site”) operated by ${legalMeta.firm}. By accessing the Site, you agree to these terms. If you do not agree, do not use the Site.`,
+      `These terms govern your use of the ${legalMeta.company} website (“Site”). By accessing the Site, you agree to these terms. If you do not agree, do not use the Site.`,
       "Separate engagement letters, proposals or service agreements apply when you become a client. If there is a conflict between those documents and these terms regarding paid services, the engagement documents prevail.",
     ],
   },

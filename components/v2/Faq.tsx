@@ -8,10 +8,10 @@ export function Faq() {
   const [open, setOpen] = useState<boolean[]>(() => faqs.map((_, index) => index === 0));
 
   return (
-    <section id="faq" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32">
+    <section id="faq" className="scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto w-full max-w-[860px]">
-        <h2 data-motion className="m-0 max-w-[14ch] text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[0.94] font-normal tracking-[-0.035em] text-balance">
-          Questions foreign founders <em className="italic">ask us</em>
+        <h2 data-motion className="m-0 max-w-[14ch] text-[clamp(2.25rem,3.6vw,3.35rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance">
+          Questions foreign founders <em className="italic text-[#d5360c]">ask us</em>
         </h2>
         <p data-motion className="mt-6 mb-0 max-w-[36rem] text-lg leading-relaxed text-[#111111]">
           Don&apos;t see your question? Ask it on a free consultation call.

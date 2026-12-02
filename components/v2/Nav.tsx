@@ -54,11 +54,11 @@ export function Nav() {
   );
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.85rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4">
       <a className="v2-skip" href="#top">
         Skip to content
       </a>
-      <div className="v2-nav-shell mx-auto flex w-full max-w-[1180px] items-center justify-between gap-3 rounded-full border border-[#111111] bg-[#f0f0f0] py-1.5 pr-1.5 pl-3 sm:pl-4">
+      <div className="v2-nav-shell mx-auto flex w-full max-w-[1180px] min-w-0 items-center justify-between gap-2 rounded-full border border-[#111111] bg-[#f0f0f0] py-1.5 pr-1.5 pl-2.5 sm:gap-3 sm:pl-4">
         <a href="/" aria-label="Easync Compliances home" className="inline-flex shrink-0 items-center no-underline">
           <Image
             src="/logo/easync-compliances-black.png"
@@ -66,7 +66,7 @@ export function Nav() {
             width={2000}
             height={2000}
             priority
-            className="h-10 w-auto sm:h-11"
+            className="h-9 w-auto sm:h-11"
           />
         </a>
         <nav className="hidden lg:block" aria-label="Primary">
@@ -80,16 +80,18 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
-            className="group rounded-full px-3 py-2.5 text-[0.95rem] leading-none text-[#111111] lg:hidden"
+            className="group rounded-full px-2.5 py-2.5 text-[0.9rem] leading-none text-[#111111] sm:px-3 sm:text-[0.95rem] lg:hidden"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
             <RopeLabel>{open ? "Close" : "Menu"}</RopeLabel>
           </button>
-          <PillLink href={consultHref}>Consult</PillLink>
+          <PillLink href={consultHref} className="max-sm:gap-2 max-sm:py-1 max-sm:pr-1 max-sm:pl-3.5 max-sm:text-[0.875rem] [&_.size-9]:max-sm:size-8">
+            Consult
+          </PillLink>
         </div>
       </div>
       {open ? (
@@ -118,10 +120,10 @@ export function MobileBar() {
   const consultHref = siteHref(pathname, "#consult");
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-[60] sm:hidden">
+    <div className="fixed inset-x-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-[60] sm:hidden">
       <a
         href={consultHref}
-        className="block rounded-full bg-[#d5360c] px-4 py-3.5 text-center text-[0.95rem] leading-none text-[#111111] no-underline"
+        className="block rounded-full bg-[#d5360c] px-4 py-3.5 text-center text-[0.95rem] leading-none text-white no-underline shadow-[0_10px_28px_rgb(17_17_17_/_18%)]"
       >
         Book a free consultation
       </a>

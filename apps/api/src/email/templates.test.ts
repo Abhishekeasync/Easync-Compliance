@@ -22,8 +22,14 @@ describe("email templates", () => {
     expect(message.to).toEqual(["jane@company.com"]);
     expect(message.subject).toBe("We received your consultation request");
     expect(message.html).toContain("Jane &lt;script&gt;");
+    expect(message.html).toContain("A&amp;B");
+    expect(message.html).toContain("United States");
+    expect(message.html).toContain("Set up an LLP");
+    expect(message.html).toContain("lead-1");
     expect(message.html).not.toContain("<script>");
     expect(message.text).toContain("Jane <script>");
+    expect(message.text).toContain("Company: A&B");
+    expect(message.text).toContain("Reference ID: lead-1");
     expect(message.text).toContain("within one business day");
   });
 

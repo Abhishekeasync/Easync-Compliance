@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy policy – Easync Compliances",
   description:
-    "How Easync Compliances (Teotia & Co.) collects, uses and protects personal data when you use our website or services.",
+    "How Easync Compliances collects, uses and protects personal data when you use our website or services.",
 };
 
 export default function PrivacyPage() {

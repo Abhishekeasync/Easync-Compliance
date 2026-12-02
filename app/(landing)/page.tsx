@@ -26,9 +26,7 @@ export default function Page() {
         <ScrollReveal>
           <WhyIndia />
         </ScrollReveal>
-        <ScrollReveal>
-          <Intro />
-        </ScrollReveal>
+        <Services />
         <ScrollReveal>
           <WhoWeHelp />
         </ScrollReveal>
@@ -36,7 +34,9 @@ export default function Page() {
         <ScrollReveal>
           <Structures />
         </ScrollReveal>
-        <Services />
+        <ScrollReveal>
+          <Intro />
+        </ScrollReveal>
         <ScrollReveal>
           <WhyUs />
         </ScrollReveal>
