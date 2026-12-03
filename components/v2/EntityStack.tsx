@@ -102,7 +102,7 @@ function EntityVisual({ index }: { index: number }) {
 
 function MotionGauge() {
   return (
-    <div className="relative mx-auto mt-6 h-40 w-full max-w-[17rem]">
+    <div className="relative mx-auto mt-5 h-36 w-full max-w-[15.5rem]">
       <svg viewBox="0 0 200 120" className="h-full w-full" aria-hidden>
         <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e2e2e2" strokeWidth="18" strokeLinecap="round" />
         <path className="v2-gauge-red" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#d5360c" strokeWidth="18" strokeLinecap="round" strokeDasharray="220 400" />
@@ -118,11 +118,11 @@ function MotionGauge() {
 
 function MotionChips({ items }: { items: { label: string; value: string; color: string }[] }) {
   return (
-    <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 rounded-xl bg-white p-3">
+    <div className="mt-6 grid gap-2 rounded-xl bg-white p-3 sm:grid-cols-1">
       {items.map((item) => (
-        <div key={item.label} className="v2-entity-bit flex items-center gap-1.5">
+        <div key={item.label} className="v2-entity-bit flex items-center gap-2">
           <span className="size-2.5 shrink-0 rounded-sm" style={{ backgroundColor: item.color }} />
-          <p className={`${sans} m-0 text-[0.68rem] leading-none text-[#111111]/60`}>
+          <p className={`${sans} m-0 text-[0.68rem] leading-snug text-[#111111]/60`}>
             {item.label} <span className="font-semibold text-[#111111]">{item.value}</span>
           </p>
         </div>
@@ -229,13 +229,13 @@ export function EntityStack() {
   );
 
   return (
-    <div ref={listRef} className="v2-entity-stack mx-auto mt-16 flex w-full max-w-[95.625rem] flex-col">
+    <div ref={listRef} className="v2-entity-stack mx-auto mt-16 flex w-full max-w-[1180px] flex-col">
       {entities.map((entity, index) => (
         <div key={entity.title} className="v2-entity-stick max-lg:mb-6" style={{ "--i": index } as React.CSSProperties}>
-        <article className="v2-entity-card relative flex min-h-0 origin-top items-stretch overflow-clip rounded-[clamp(1.25rem,3.8vw,3.75rem)] bg-white shadow-[0_4px_45px_rgba(0,0,0,0.05)] max-lg:flex-col lg:min-h-[36.875rem] lg:gap-[clamp(3rem,7.5vw,7.5rem)]">
-          <div className="flex min-h-0 flex-1 flex-col justify-between self-stretch py-12 pl-10 max-lg:gap-7 max-lg:p-5 sm:max-lg:p-7 sm:pl-14 sm:py-14 lg:py-16 lg:pl-[clamp(3rem,5vw,5rem)]">
-            <div className="flex flex-col gap-4 lg:gap-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-6">
+        <article className="v2-entity-card relative flex min-h-0 origin-top items-stretch overflow-hidden rounded-[clamp(1.25rem,3.2vw,2.5rem)] bg-white shadow-[0_4px_45px_rgba(0,0,0,0.05)] max-lg:flex-col lg:min-h-[34rem]">
+          <div className="flex min-h-0 flex-1 flex-col self-stretch p-5 max-lg:gap-8 sm:p-7 lg:px-[clamp(2rem,3.5vw,3.25rem)] lg:py-[clamp(2rem,3.5vw,3.25rem)] lg:pr-8">
+            <div className="flex min-h-0 flex-1 flex-col gap-4 lg:gap-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-5">
                 <p className="m-0 shrink-0 text-[clamp(1.15rem,1.8vw,1.4rem)] italic leading-none text-[#111111]">
                   {index + 1}
                   <span className="text-[#111111]/65">/{total}</span>
@@ -249,12 +249,12 @@ export function EntityStack() {
               <p className={`${sans} m-0 max-w-[32rem] text-[clamp(0.98rem,1.15vw,1.12rem)] font-medium leading-[1.45] text-[#111111]/88`}>
                 {entity.body}
               </p>
-              <span className={`v2-entity-tag ${sans} mt-1 inline-flex w-fit overflow-hidden rounded-full border border-[#d5360c]/35 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.04em] text-[#d5360c] uppercase`}>
+              <span className={`v2-entity-tag ${sans} inline-flex w-fit overflow-hidden rounded-full border border-[#d5360c]/35 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.04em] text-[#d5360c] uppercase`}>
                 <span className="v2-entity-tag-text inline-block">{entity.tag}</span>
               </span>
-              <ul className="m-0 mt-2 flex list-none flex-col divide-y divide-[#111111]/20 p-0 lg:mt-3">
+              <ul className="m-0 flex list-none flex-col divide-y divide-[#111111]/15 p-0">
                 {entity.points.map((point) => (
-                  <li key={point} className={`${sans} flex items-start gap-2.5 py-[0.85rem] text-[0.92rem] font-medium leading-snug text-[#111111] first:pt-0 last:pb-0`}>
+                  <li key={point} className={`${sans} flex items-start gap-2.5 py-3 text-[0.92rem] font-medium leading-snug text-[#111111] first:pt-0`}>
                     <span className="flex h-[1.25lh] shrink-0 items-center" aria-hidden>
                       <span className="size-[0.45em] bg-[#111111]" />
                     </span>
@@ -263,12 +263,12 @@ export function EntityStack() {
                 ))}
               </ul>
             </div>
-            <div className="pt-2">
+            <div className="mt-auto shrink-0 border-t border-[#111111]/10 pt-5">
               <PillLink href="#consult">Talk to an advisor</PillLink>
             </div>
           </div>
           <div
-            className="flex w-full shrink-0 items-center justify-center self-stretch max-lg:rounded-b-[clamp(1.25rem,3.8vw,3.75rem)] max-lg:px-5 max-lg:py-8 sm:max-lg:px-6 sm:max-lg:py-10 lg:w-[min(49%,30rem)] lg:rounded-r-[clamp(1.75rem,3.8vw,3.75rem)] lg:py-12 lg:pr-6"
+            className="flex w-full shrink-0 items-center justify-center self-stretch px-5 py-8 max-lg:rounded-b-[clamp(1.25rem,3.2vw,2.5rem)] sm:px-6 sm:py-10 lg:w-[min(44%,24rem)] lg:rounded-r-[clamp(1.25rem,3.2vw,2.5rem)] lg:px-7 lg:py-12"
             style={{ backgroundColor: entity.accent }}
           >
             <EntityVisual index={index} />

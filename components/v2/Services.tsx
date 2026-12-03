@@ -111,13 +111,13 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
               {card.title}
             </h3>
 
-            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-lg font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70">
+            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-[0.95rem] font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70 sm:text-[1.02rem]">
               {card.desc}
             </div>
           </div>
 
           <div className="mt-4 flex items-center justify-center border-t border-[#111111]/8 pt-3.5 font-[family-name:var(--font-v2),sans-serif] text-[0.75rem] font-medium">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
               Flip for details
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
                 →
@@ -131,7 +131,7 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
           className={`absolute inset-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 font-[family-name:var(--font-v2),sans-serif] text-[#111111] shadow-[0_14px_34px_rgba(17,17,17,0.08)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${theme.surface} ${theme.border}`}
         >
           <div className="flex items-start justify-between gap-2">
-            <h3 className="m-0 text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
+            <h3 className="m-0 min-w-0 text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
               {card.title}
             </h3>
             <span
@@ -141,18 +141,18 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
             </span>
           </div>
 
-          <ul className="m-0 my-auto flex list-none flex-col gap-2 py-2 p-0 text-[0.86rem] font-medium leading-relaxed text-[#111111]/80">
+          <ul className="m-0 my-auto flex list-none flex-col gap-2.5 py-3 p-0 text-[0.86rem] font-medium leading-snug text-[#111111]/80">
             {card.items.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <span className={`mt-2 size-1.5 shrink-0 rounded-full ${theme.accent}`} />
+                <span className={`mt-[0.45em] size-1.5 shrink-0 rounded-full ${theme.accent}`} />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center justify-center border-t border-[#111111]/8 pt-3.5 text-[0.75rem] font-medium">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
-              Click to flip back
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#d5360c] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white">
+              Flip back
               <span aria-hidden="true">↺</span>
             </span>
           </div>
@@ -337,7 +337,7 @@ export function Services() {
 
   return (
     <section ref={sectionRef} id="services" className="scroll-mt-28 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
-      <div className="mx-auto w-full max-w-[1360px]">
+      <div className="mx-auto w-full max-w-[1180px]">
         {/* Section Header */}
         <div className="mb-14 flex flex-col gap-5 border-b border-[#111111]/10 pb-10 sm:mb-20 sm:pb-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
@@ -365,14 +365,14 @@ export function Services() {
                 ref={(el) => {
                   stageRefs.current[stage.id] = el;
                 }}
-                className={`features_item flex flex-col gap-0 border-b border-[#111111]/12 pb-10 [overflow-anchor:none] lg:flex-row lg:gap-12 lg:border-b-0 lg:pb-0 ${
+                className={`features_item flex flex-col gap-0 border-b border-[#111111]/12 pb-10 [overflow-anchor:none] lg:flex-row lg:gap-8 xl:gap-12 lg:border-b-0 lg:pb-0 ${
                   idx > 0 ? "lg:border-t lg:border-[#111111]/10 lg:pt-16" : ""
                 } ${isOpen ? "is-open" : ""}`}
               >
                 {/* Left Aside (Sticky on desktop, accordion toggle on mobile/tablet) */}
                 <div
                   onClick={() => toggleStage(stage.id)}
-                  className="features_aside relative flex w-full shrink-0 cursor-pointer flex-col items-start gap-3.5 pt-2 pr-12 lg:sticky lg:top-28 lg:w-[340px] lg:cursor-default lg:self-start lg:pt-0 lg:pr-0"
+                  className="features_aside relative flex w-full shrink-0 cursor-pointer flex-col items-start gap-3.5 pt-2 pr-12 lg:sticky lg:top-28 lg:w-[min(100%,17.5rem)] lg:cursor-default lg:self-start lg:pt-0 lg:pr-0"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="flex size-7 items-center justify-center rounded-full bg-[#111111] text-[0.72rem] font-semibold text-white tabular-nums">
@@ -430,7 +430,10 @@ export function Services() {
                   }`}
                 >
                   <div className="features_body-inner min-h-0 overflow-hidden">
-                    <div className="features_grid grid grid-cols-1 gap-5 pt-5 sm:grid-cols-2 lg:grid-cols-3 lg:pt-0">
+                    <div
+                      className="features_grid grid grid-cols-1 gap-5 pt-5 sm:grid-cols-2 lg:pt-0"
+                      data-count={stage.cards.length}
+                    >
                       {stage.cards.map((card) => (
                         <ServiceCardComponent key={card.id} card={card} />
                       ))}
