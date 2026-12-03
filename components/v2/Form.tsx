@@ -1,9 +1,11 @@
 "use client";
 
 import { getDialCode, INDUSTRY_OTHER, industries, leadFormSchema, needs } from "@easync/shared";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { CountrySelect } from "@/components/v2/CountrySelect";
+import { THANK_YOU_NAME_KEY } from "@/components/v2/FormThankYou";
 import { RopeLabel } from "@/components/v2/Pill";
 import { readAttribution } from "@/lib/attribution";
 
@@ -42,8 +44,8 @@ export function Form({
   compact?: boolean;
   elevated?: boolean;
 }) {
+  const router = useRouter();
   const [tried, setTried] = useState(false);
-  const [ok, setOk] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [serverFields, setServerFields] = useState<Record<string, string>>({});
@@ -77,7 +79,7 @@ export function Form({
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (lock.current || ok) return;
+    if (lock.current) return;
     setTried(true);
     setFormError(null);
 
@@ -132,9 +134,12 @@ export function Form({
         } catch {
           // Ignore storage errors.
         }
-        setOk(true);
-        setTried(false);
-        setValues(initialValues);
+        try {
+          window.sessionStorage.setItem(THANK_YOU_NAME_KEY, normalizedValues.name);
+        } catch {
+          // Ignore storage errors.
+        }
+        router.push("/thankyou");
         return;
       }
       if (response.status === 422 && payload?.error?.fields) {
@@ -288,13 +293,26 @@ export function Form({
                 update("industry", next);
                 if (next !== INDUSTRY_OTHER) update("industryOther", "");
               }}
-              className={`${fieldClass(false, elevated)} appearance-none pr-10`}
+              className={`${fieldClass(false, elevated)} appearance-none ${values.industry ? "pr-16" : "pr-10"}`}
             >
               <option value="">Select one</option>
               {industries.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
+            {values.industry ? (
+              <button
+                type="button"
+                onClick={() => {
+                  update("industry", "");
+                  update("industryOther", "");
+                }}
+                aria-label="Clear selected industry"
+                className="absolute top-1/2 right-8 -translate-y-1/2 rounded p-1 text-[#525252] transition-colors hover:text-[#111111]"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
             <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden="true" />
           </div>
         </Field>
@@ -312,7 +330,7 @@ export function Form({
             />
           </Field>
         ) : null}
-        <Field id={`${fieldPrefix}-need`} label="What do you need?" required elevated={elevated} full bad={Boolean(message("need"))} message={message("need")}>
+        <Field id={`${fieldPrefix}-need`} label="How can we help you ?" required elevated={elevated} full bad={Boolean(message("need"))} message={message("need")}>
           <div className="relative">
             <select
               name="need"
@@ -333,21 +351,16 @@ export function Form({
       </div>
       <button
         type="submit"
-        disabled={submitting || ok}
+        disabled={submitting}
         aria-busy={submitting}
-        className={`group flex w-full items-center justify-between rounded-full bg-[#d5360c] py-1.5 pr-1.5 pl-5 text-left text-[0.95rem] leading-none text-[#111111] transition duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 ${elevated ? "mt-5" : "mt-4"}`}
+        className={`group flex w-full items-center justify-between rounded-full bg-[#d5360c] py-1.5 pr-1.5 pl-5 text-left text-[0.95rem] leading-none text-white transition duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 ${elevated ? "mt-5" : "mt-4"}`}
       >
         <RopeLabel>{submitting ? "Sending…" : "Request my consultation"}</RopeLabel>
         <span className="grid size-9 place-items-center rounded-full bg-[#111111] text-[#f0f0f0] transition duration-200 group-hover:translate-x-0.5" aria-hidden="true">
           <ArrowUpRight size={16} strokeWidth={1.75} />
         </span>
       </button>
-      {ok && !submitting ? (
-        <p className="mt-3.5 rounded-2xl border border-[#111111] bg-[#f0f0f0] px-4 py-3.5 text-center text-sm leading-snug text-[#111111]">
-          Thank you. A senior advisor will be in touch within one business day.
-        </p>
-      ) : null}
-      {formError && !ok ? <p className="mt-3.5 text-center text-[0.8125rem] leading-snug text-[#d5360c]">{formError}</p> : null}
+      {formError ? <p className="mt-3.5 text-center text-[0.8125rem] leading-snug text-[#d5360c]">{formError}</p> : null}
       <p className={elevated ? "v2-hero-form-foot m-0 text-center" : "mt-3.5 mb-0 text-center text-[0.8125rem] leading-normal text-[#111111]"}>
         Free, no-obligation call · Your details stay confidential ·{" "}
         <a href="/privacy" className={elevated ? undefined : "text-[#111111] underline underline-offset-2"}>

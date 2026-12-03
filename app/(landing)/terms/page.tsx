@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms and conditions – Easync Compliances",
-  description: "Terms of use for the Easync Compliances website operated by Teotia & Co.",
+  description: "Terms of use for the Easync Compliances website.",
 };
 
 export default function TermsPage() {

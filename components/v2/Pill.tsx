@@ -24,7 +24,9 @@ export function PillLink({
   className?: string;
 }) {
   const toneClass =
-    tone === "black" ? "bg-[#d5360c] text-[#111111]" : "border border-[#111111] bg-[#f0f0f0] text-[#111111] hover:border-[#d5360c] hover:bg-[#d5360c]";
+    tone === "black"
+      ? "bg-[#d5360c] text-white"
+      : "border border-[#111111] bg-[#f0f0f0] text-[#111111] hover:border-[#d5360c] hover:bg-[#d5360c] hover:text-white";
   const disc = "bg-[#111111] text-[#f0f0f0]";
 
   return (
@@ -44,7 +46,7 @@ export function QuietLink({ href, children, className = "" }: { href: string; ch
   return (
     <a
       href={href}
-      className={`group inline-flex items-center rounded-full border border-[#111111] bg-[#f0f0f0] px-5 py-3.5 text-[0.95rem] leading-none text-[#111111] no-underline transition duration-200 hover:border-[#d5360c] hover:bg-[#d5360c] active:scale-[0.98] ${className}`}
+      className={`group inline-flex items-center rounded-full border border-[#111111] bg-[#f0f0f0] px-5 py-3.5 text-[0.95rem] leading-none text-[#111111] no-underline transition duration-200 hover:border-[#d5360c] hover:bg-[#d5360c] hover:text-white active:scale-[0.98] ${className}`}
     >
       <span className="block overflow-hidden leading-none">
         <RopeLabel>{children}</RopeLabel>

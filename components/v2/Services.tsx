@@ -1,42 +1,57 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { SplitText } from "gsap/SplitText";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/v2-gsap";
-import { mountFeatureIcon } from "./featureIconMotion";
 import { getServicePathById } from "@/lib/content";
+import { useLenisInstance } from "@/components/v2/LenisRoot";
 import { PillLink } from "@/components/v2/Pill";
-import { servicesStagesData, getIconSvg, ServiceCardItem, ServiceStage } from "./servicesStagesData";
+import { servicesStagesData, ServiceCardItem, ServiceStage } from "./servicesStagesData";
 
-gsap.registerPlugin(SplitText);
+const MOBILE_NAV_OFFSET = 96;
 
-type CardTheme = { bg: string; badge: string; border: string };
+type CardTheme = {
+  surface: string;
+  iconBg: string;
+  badge: string;
+  border: string;
+  accent: string;
+};
 
 const themes: Record<"terracotta" | "sand" | "sage" | "slate" | "warm-stone", CardTheme> = {
   terracotta: {
-    bg: "bg-[#fbeee9]",
-    badge: "border-[#d5360c]/25 bg-white/70 text-[#9c2505]",
-    border: "border-[#d5360c]/15 hover:border-[#d5360c]/35",
+    surface: "bg-white",
+    iconBg: "bg-[#fbeee9]/80",
+    badge: "border-[#d5360c]/20 bg-[#fbeee9]/70 text-[#9c2505]",
+    border: "border-[#111111]/10",
+    accent: "bg-[#d5360c]",
   },
   sand: {
-    bg: "bg-[#f9f4ea]",
-    badge: "border-[#8a6828]/25 bg-white/70 text-[#684c16]",
-    border: "border-[#8a6828]/15 hover:border-[#8a6828]/35",
+    surface: "bg-white",
+    iconBg: "bg-[#f9f4ea]/85",
+    badge: "border-[#8a6828]/20 bg-[#f9f4ea]/80 text-[#684c16]",
+    border: "border-[#111111]/10",
+    accent: "bg-[#8a6828]",
   },
   sage: {
-    bg: "bg-[#edf3ee]",
-    badge: "border-[#3d5a44]/25 bg-white/70 text-[#294230]",
-    border: "border-[#3d5a44]/15 hover:border-[#3d5a44]/35",
+    surface: "bg-white",
+    iconBg: "bg-[#edf3ee]/85",
+    badge: "border-[#3d5a44]/20 bg-[#edf3ee]/80 text-[#294230]",
+    border: "border-[#111111]/10",
+    accent: "bg-[#3d5a44]",
   },
   slate: {
-    bg: "bg-[#edf2f6]",
-    badge: "border-[#2c475d]/25 bg-white/70 text-[#1b3447]",
-    border: "border-[#2c475d]/15 hover:border-[#2c475d]/35",
+    surface: "bg-white",
+    iconBg: "bg-[#edf2f6]/85",
+    badge: "border-[#2c475d]/20 bg-[#edf2f6]/80 text-[#1b3447]",
+    border: "border-[#111111]/10",
+    accent: "bg-[#2c475d]",
   },
   "warm-stone": {
-    bg: "bg-[#f3f0ea]",
-    badge: "border-[#524d45]/25 bg-white/70 text-[#3d3830]",
-    border: "border-[#524d45]/15 hover:border-[#524d45]/35",
+    surface: "bg-white",
+    iconBg: "bg-[#f3f0ea]/85",
+    badge: "border-[#524d45]/20 bg-[#f3f0ea]/80 text-[#3d3830]",
+    border: "border-[#111111]/10",
+    accent: "bg-[#524d45]",
   },
 };
 
@@ -50,124 +65,100 @@ const colorBgMap: Record<string, CardTheme> = {
   "lime-light": themes.sand,
 };
 
-const FeatureIconSvg = React.memo(function FeatureIconSvg({
-  iconSvg,
-}: {
-  iconSvg: string;
-}) {
-  const hostRef = useRef<HTMLDivElement>(null);
+function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const theme = colorBgMap[card.color] || themes.slate;
 
-  useEffect(() => {
-    const svg = hostRef.current?.querySelector("svg");
-    if (!(svg instanceof SVGSVGElement)) return;
-    return mountFeatureIcon(svg);
-  }, [iconSvg]);
+  const toggleFlip = () => setIsFlipped((prev) => !prev);
 
   return (
     <div
-      ref={hostRef}
-      className="features_icon pointer-events-none mt-4 flex min-h-[104px] items-end justify-center self-center overflow-hidden text-[#111111] opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.04] [&>svg]:block [&>svg]:h-auto [&>svg]:max-h-[104px] [&>svg]:w-auto [&>svg]:max-w-full"
-      dangerouslySetInnerHTML={{ __html: iconSvg }}
-    />
-  );
-});
-
-function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
-  const [showItems, setShowItems] = useState(false);
-  const listRef = useRef<HTMLUListElement>(null);
-  const descRef = useRef<HTMLDivElement>(null);
-  const theme = colorBgMap[card.color] || themes.slate;
-  const iconSvg = getIconSvg(card.iconId);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    if (showItems && listRef.current) {
-      const rows = listRef.current.querySelectorAll("li");
-      gsap.fromTo(
-        rows,
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", stagger: 0.045, overwrite: true },
-      );
-    } else if (!showItems && descRef.current) {
-      gsap.fromTo(
-        descRef.current,
-        { y: 8, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", overwrite: true },
-      );
-    }
-  }, [showItems]);
-
-  return (
-    <article
-      className={`features_card group relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-[24px] border [backface-visibility:hidden] ${theme.border} p-6 text-[#111111] shadow-[0_2px_16px_rgba(17,17,17,0.03)] transition-shadow duration-500 ease-out hover:shadow-[0_14px_38px_rgba(17,17,17,0.09)] ${theme.bg}`}
+      role="button"
+      tabIndex={0}
+      aria-expanded={isFlipped}
+      onClick={toggleFlip}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleFlip();
+        }
+      }}
+      className="features_card group relative min-h-[250px] sm:min-h-[340px] cursor-pointer [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5360c]/50 focus-visible:ring-offset-2"
     >
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3">
-          {card.note && (
-            <span
-              className={`inline-block rounded-full border px-3 py-1 font-[family-name:var(--font-v2),sans-serif] text-[0.72rem] font-semibold tracking-wide uppercase ${theme.badge}`}
-            >
-              {card.note}
-            </span>
-          )}
-          <button
-            type="button"
-            aria-expanded={showItems}
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowItems((prev) => !prev);
-            }}
-            className={`flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-              showItems
-                ? "border-[#d5360c] bg-[#d5360c] text-white hover:border-[#b82d09] hover:bg-[#b82d09]"
-                : "border-[#d5360c]/30 bg-[#d5360c]/10 text-[#d5360c] hover:border-[#d5360c] hover:bg-[#d5360c] hover:text-white"
-            }`}
-          >
-            <span>{showItems ? "Summary" : "Details"}</span>
-            <svg
-              className={`size-3 transition-transform duration-300 ${showItems ? "rotate-180" : ""}`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2.5}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
+      <div
+        className={`relative h-full min-h-[250px] sm:min-h-[340px] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
+          isFlipped ? "[transform:rotateY(180deg)]" : ""
+        }`}
+      >
+        {/* Front Face */}
+        <div
+          className={`flex h-full min-h-[250px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.04),0_8px_24px_rgba(17,17,17,0.03)] transition-shadow duration-300 ease-out [backface-visibility:hidden] group-hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] ${theme.surface} ${theme.border}`}
+        >
+          <div className="flex flex-col gap-2.5 sm:gap-3.5">
+            <div className="flex items-center justify-between gap-2">
+              {card.note ? (
+                <span
+                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-v2),sans-serif] text-[0.68rem] font-semibold tracking-wider uppercase ${theme.badge}`}
+                >
+                  {card.note}
+                </span>
+              ) : (
+                <span />
+              )}
+            </div>
 
-        <h3 className="m-0 mt-2 text-[clamp(1.35rem,1.9vw,1.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] font-[family-name:var(--font-v2),sans-serif] text-[#111111]">
-          {card.title}
-        </h3>
+            <h3 className="m-0 pt-1 text-[clamp(1.28rem,1.75vw,1.55rem)] font-semibold leading-[1.18] tracking-[-0.025em] font-[family-name:var(--font-v2),sans-serif] text-[#111111]">
+              {card.title}
+            </h3>
 
-        <div className="relative mt-2 min-h-[4.75rem]">
-          {showItems ? (
-            <ul
-              ref={listRef}
-              className="m-0 flex list-none flex-col gap-1.5 p-0 pt-1 text-xs font-medium leading-snug text-[#111111]/85"
-            >
-              {card.items.map((item) => (
-                <li key={item} className="flex items-start gap-1.5">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#111111]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div
-              ref={descRef}
-              className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-[0.92rem] font-medium leading-relaxed tracking-[-0.01em] text-[#111111]/80"
-            >
+            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-lg font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70">
               {card.desc}
             </div>
-          )}
+          </div>
+
+          <div className="mt-4 flex items-center justify-center border-t border-[#111111]/8 pt-3.5 font-[family-name:var(--font-v2),sans-serif] text-[0.75rem] font-medium">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+              Flip for details
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                →
+              </span>
+            </span>
+          </div>
+        </div>
+
+        {/* Back Face */}
+        <div
+          className={`absolute inset-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 font-[family-name:var(--font-v2),sans-serif] text-[#111111] shadow-[0_14px_34px_rgba(17,17,17,0.08)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${theme.surface} ${theme.border}`}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="m-0 text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
+              {card.title}
+            </h3>
+            <span
+              className={`shrink-0 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase ${theme.badge}`}
+            >
+              Included
+            </span>
+          </div>
+
+          <ul className="m-0 my-auto flex list-none flex-col gap-2 py-2 p-0 text-[0.86rem] font-medium leading-relaxed text-[#111111]/80">
+            {card.items.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span className={`mt-2 size-1.5 shrink-0 rounded-full ${theme.accent}`} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center justify-center border-t border-[#111111]/8 pt-3.5 text-[0.75rem] font-medium">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+              Click to flip back
+              <span aria-hidden="true">↺</span>
+            </span>
+          </div>
         </div>
       </div>
-
-      <FeatureIconSvg iconSvg={iconSvg} />
-    </article>
+    </div>
   );
 }
 
@@ -175,6 +166,9 @@ export function Services() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const refreshTimerRef = useRef<number | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const pinRafRef = useRef<number | null>(null);
+  const lenis = useLenisInstance();
 
   const [openStages, setOpenStages] = useState<Record<string, boolean>>({
     p1: true,
@@ -184,7 +178,6 @@ export function Services() {
     p5: false,
   });
 
-  // GSAP / SplitText mutate the DOM; defer until after hydration to avoid mismatches.
   const [motionReady, setMotionReady] = useState(false);
   useEffect(() => {
     setMotionReady(true);
@@ -202,52 +195,26 @@ export function Services() {
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const grids = gsap.utils.toArray<HTMLElement>(".features_grid", root);
         const allCards = gsap.utils.toArray<HTMLElement>(".features_card", root);
-        const splits: SplitText[] = [];
-
-        gsap.set(allCards, { transformOrigin: "top center" });
 
         grids.forEach((grid) => {
-          gsap.set(grid, { perspective: 900 });
           const cards = gsap.utils.toArray<HTMLElement>(".features_card", grid);
 
           cards.forEach((card, index) => {
-            const desc = card.querySelector<HTMLElement>(".features_card-desc");
-            let descWords: Element[] = [];
-            if (desc) {
-              const split = new SplitText(desc, { type: "lines, words", mask: "lines" });
-              splits.push(split);
-              descWords = split.words;
-              gsap.set(descWords, { yPercent: 110 });
-            }
-
-            gsap.set(card, { rotationX: -65, z: -500, opacity: 0 });
+            gsap.set(card, { y: 20, opacity: 0 });
 
             ScrollTrigger.create({
               trigger: card,
-              start: "top 95%",
+              start: "top 92%",
               once: true,
               onEnter: () => {
-                const colDelay = (index % 3) * 0.05;
                 gsap.to(card, {
-                  rotationX: 0,
-                  z: 0,
+                  y: 0,
                   opacity: 1,
-                  duration: 0.9,
+                  duration: 0.6,
                   ease: "power3.out",
-                  delay: colDelay,
+                  delay: (index % 3) * 0.06,
                   clearProps: "transform,opacity",
                 });
-
-                if (descWords.length) {
-                  gsap.to(descWords, {
-                    yPercent: 0,
-                    duration: 0.75,
-                    ease: "power4.out",
-                    stagger: 0.025,
-                    delay: colDelay + 0.16,
-                    clearProps: "transform",
-                  });
-                }
               },
             });
           });
@@ -256,11 +223,6 @@ export function Services() {
         return () => {
           gsap.killTweensOf(allCards);
           gsap.set(allCards, { clearProps: "transform,opacity" });
-          splits.forEach((s) => {
-            if (s.elements.some((el) => el.isConnected)) {
-              s.revert();
-            }
-          });
         };
       });
 
@@ -274,8 +236,44 @@ export function Services() {
       if (refreshTimerRef.current) {
         window.clearTimeout(refreshTimerRef.current);
       }
+      if (scrollTimerRef.current) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      if (pinRafRef.current) {
+        window.cancelAnimationFrame(pinRafRef.current);
+      }
     };
   }, []);
+
+  const pinStageTitle = (stageEl: HTMLElement) => {
+    const target = stageEl.querySelector<HTMLElement>(".features_aside") ?? stageEl;
+    if (pinRafRef.current) {
+      window.cancelAnimationFrame(pinRafRef.current);
+    }
+
+    let frames = 0;
+    const maxFrames = 42; // covers the ~600ms accordion height transition
+
+    const tick = () => {
+      const drift = target.getBoundingClientRect().top - MOBILE_NAV_OFFSET;
+      if (Math.abs(drift) > 0.5) {
+        const nextY = window.scrollY + drift;
+        if (lenis) {
+          lenis.scrollTo(nextY, { immediate: true });
+        } else {
+          window.scrollTo(0, nextY);
+        }
+      }
+      frames += 1;
+      if (frames < maxFrames) {
+        pinRafRef.current = window.requestAnimationFrame(tick);
+      } else {
+        pinRafRef.current = null;
+      }
+    };
+
+    pinRafRef.current = window.requestAnimationFrame(tick);
+  };
 
   const toggleStage = (id: string) => {
     if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
@@ -283,6 +281,7 @@ export function Services() {
     }
 
     const willOpen = !openStages[id];
+    const stageEl = stageRefs.current[id];
 
     setOpenStages((prev) => {
       const next: Record<string, boolean> = {};
@@ -294,30 +293,38 @@ export function Services() {
 
     if (
       willOpen &&
+      stageEl &&
       typeof window !== "undefined" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      const stageEl = stageRefs.current[id];
-      if (stageEl) {
-        const cards = stageEl.querySelectorAll<HTMLElement>(".features_card");
-        if (cards.length) {
-          gsap.set(stageEl.querySelectorAll(".features_grid"), { perspective: 900 });
-          gsap.fromTo(
-            cards,
-            { transformOrigin: "top center", rotationX: -65, z: -500, opacity: 0 },
-            {
-              rotationX: 0,
-              z: 0,
-              opacity: 1,
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.05,
-              overwrite: true,
-              clearProps: "transform,opacity",
-            },
-          );
-        }
+      const cards = stageEl.querySelectorAll<HTMLElement>(".features_card");
+      if (cards.length) {
+        gsap.fromTo(
+          cards,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power3.out",
+            stagger: 0.05,
+            overwrite: true,
+            clearProps: "transform,opacity",
+          },
+        );
       }
+    }
+
+    if (willOpen && stageEl) {
+      if (scrollTimerRef.current) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      // After React commits the open/close, keep the stage title pinned under the
+      // fixed nav while heights animate — otherwise collapsing a taller stage
+      // above drops the viewport onto the last card.
+      scrollTimerRef.current = window.setTimeout(() => {
+        pinStageTitle(stageEl);
+      }, 16);
     }
 
     if (refreshTimerRef.current) {
@@ -329,23 +336,26 @@ export function Services() {
   };
 
   return (
-    <section ref={sectionRef} id="services" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32">
+    <section ref={sectionRef} id="services" className="scroll-mt-28 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-4 sm:mb-20">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="m-0 max-w-[18ch] text-[clamp(2.6rem,5.2vw,4.6rem)] font-normal leading-[0.94] tracking-[-0.035em] text-[#111111] text-balance font-[family-name:var(--font-fraunces),Georgia,serif]">
-              Everything your Indian entity needs, <em className="italic">under one roof</em>
+        <div className="mb-14 flex flex-col gap-5 border-b border-[#111111]/10 pb-10 sm:mb-20 sm:pb-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <h2 className="m-0 max-w-[18ch] text-[clamp(2.25rem,3.6vw,3.35rem)] font-normal leading-[1.05] tracking-[-0.03em] text-[#111111] text-balance font-[family-name:var(--font-fraunces),Georgia,serif]">
+              Everything your Indian entity needs, <em className="italic text-[#d5360c]">under one roof</em>
             </h2>
-            <p className="m-0 max-w-[34rem] text-base leading-relaxed text-[#111111]/80 sm:text-lg font-[family-name:var(--font-v2),sans-serif]">
-              Setup is only the start. Once you&apos;re operating, we handle governance, tax, accounting, transactions and legal work, so you never have to find a new advisor.
+            <p className="m-0 max-w-[32rem] text-[1.05rem] leading-[1.55] tracking-[-0.01em] text-[#111111]/68 text-pretty sm:text-[1.2rem] lg:pb-1 font-[family-name:var(--font-v2),sans-serif]">
+              <span className="font-bold text-[#b82d08]">Setup is only the start.</span>{" "}
+              Once you&apos;re operating, we handle governance, tax, accounting, transactions, and legal work,
+              <br />
+              so you never have to find a new advisor.
             </p>
           </div>
         </div>
 
         {/* Stages / Services Rows */}
-        <div className="flex flex-col gap-10 lg:gap-16">
-          {servicesStagesData.map((stage: ServiceStage) => {
+        <div className="flex flex-col gap-10 lg:gap-20">
+          {servicesStagesData.map((stage: ServiceStage, idx: number) => {
             const isOpen = !!openStages[stage.id];
             const serviceHref = getServicePathById(stage.id);
 
@@ -355,29 +365,29 @@ export function Services() {
                 ref={(el) => {
                   stageRefs.current[stage.id] = el;
                 }}
-                className={`features_item flex flex-col gap-0 border-b border-[#111111]/20 pb-10 lg:flex-row lg:gap-10 lg:border-b-0 lg:pb-0 ${
-                  isOpen ? "is-open" : ""
-                }`}
+                className={`features_item flex flex-col gap-0 border-b border-[#111111]/12 pb-10 [overflow-anchor:none] lg:flex-row lg:gap-12 lg:border-b-0 lg:pb-0 ${
+                  idx > 0 ? "lg:border-t lg:border-[#111111]/10 lg:pt-16" : ""
+                } ${isOpen ? "is-open" : ""}`}
               >
-                {/* Left Aside (Sticky on desktop, clickable accordion toggle on mobile/tablet) */}
+                {/* Left Aside (Sticky on desktop, accordion toggle on mobile/tablet) */}
                 <div
                   onClick={() => toggleStage(stage.id)}
-                  className="features_aside relative flex w-full shrink-0 cursor-pointer flex-col items-start gap-4 pt-2 pr-12 lg:sticky lg:top-28 lg:w-[380px] lg:cursor-default lg:self-start lg:pt-0 lg:pr-0"
+                  className="features_aside relative flex w-full shrink-0 cursor-pointer flex-col items-start gap-3.5 pt-2 pr-12 lg:sticky lg:top-28 lg:w-[340px] lg:cursor-default lg:self-start lg:pt-0 lg:pr-0"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="flex size-7 items-center justify-center rounded-full bg-[#111111] text-xs font-semibold text-white tabular-nums">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-[#111111] text-[0.72rem] font-semibold text-white tabular-nums">
                       {stage.num}
                     </span>
-                    <span className="features_phase rounded-full border border-[#111111] px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#111111] font-[family-name:var(--font-v2),sans-serif]">
+                    <span className="features_phase rounded-full border border-[#111111]/20 bg-[#111111]/[0.03] px-3 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-[#111111]/80 font-[family-name:var(--font-v2),sans-serif]">
                       {stage.phase}
                     </span>
                   </div>
 
-                  <h3 className="m-0 text-[clamp(1.85rem,2.5vw,2.35rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#111111] font-[family-name:var(--font-fraunces),Georgia,serif]">
+                  <h3 className="m-0 text-[clamp(1.75rem,2.3vw,2.2rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#111111] font-[family-name:var(--font-fraunces),Georgia,serif]">
                     {stage.title}
                   </h3>
 
-                  <p className="m-0 max-w-[28ch] text-[0.95rem] leading-snug font-medium text-[#111111]/70 font-[family-name:var(--font-v2),sans-serif]">
+                  <p className="m-0 max-w-[30ch] text-lg leading-relaxed font-normal text-[#111111]/70 font-[family-name:var(--font-v2),sans-serif]">
                     {stage.description}
                   </p>
 
@@ -387,7 +397,7 @@ export function Services() {
                       onClick={(e) => e.stopPropagation()}
                       onKeyDown={(e) => e.stopPropagation()}
                     >
-                      <PillLink href={serviceHref} className="mt-2">
+                      <PillLink href={serviceHref} className="mt-1" aria-label={`Learn more about ${stage.title}`}>
                         Learn more
                       </PillLink>
                     </div>
@@ -396,24 +406,24 @@ export function Services() {
                   {/* Toggle button for mobile/tablet */}
                   <button
                     type="button"
-                    className="features_toggle absolute right-0 top-3 flex size-9 items-center justify-center lg:hidden"
+                    className="features_toggle absolute right-0 top-3 flex size-9 items-center justify-center rounded-full border border-[#111111]/10 bg-white lg:hidden"
                     aria-expanded={isOpen}
                     aria-label={stage.title}
                   >
                     <span
-                      className={`block h-[1.5px] w-5 bg-[#111111] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+                      className={`block h-[1.5px] w-4 bg-[#111111] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
                         isOpen ? "rotate-45" : "rotate-0"
                       }`}
                     />
                     <span
-                      className={`absolute block h-[1.5px] w-5 bg-[#111111] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+                      className={`absolute block h-[1.5px] w-4 bg-[#111111] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
                         isOpen ? "rotate-[135deg]" : "rotate-90"
                       }`}
                     />
                   </button>
                 </div>
 
-                {/* Cards Body with Loopsii Grid Style & Animated Expander */}
+                {/* Cards Grid */}
                 <div
                   className={`features_body grid flex-1 transition-[grid-template-rows] duration-600 ease-[cubic-bezier(0.65,0,0.35,1)] ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] lg:grid-rows-[1fr]"

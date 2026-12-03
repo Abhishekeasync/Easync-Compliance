@@ -53,7 +53,7 @@ export function LegalDocument({
             {title}
           </h1>
           <p className="m-0 mt-4 font-[family-name:var(--font-v2)] text-[0.875rem] font-medium text-[#111111]/80">
-            Last updated {legalMeta.lastUpdated} · {legalMeta.company}, {legalMeta.firm}
+            Last updated {legalMeta.lastUpdated} · {legalMeta.company}
           </p>
           <p className="m-0 mt-6 font-[family-name:var(--font-v2)] text-[1rem] font-medium leading-[1.6] text-[#111111]">
             {intro}
