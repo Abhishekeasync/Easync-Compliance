@@ -24,16 +24,6 @@ function Wrap({ children, className = "" }: { children: React.ReactNode; classNa
 export function Hero() {
   return (
     <section className="v2-hero relative isolate overflow-hidden px-5 sm:px-8">
-      <div className="v2-bleed-media" aria-hidden="true">
-        <Image
-          src="/images/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_42%]"
-        />
-      </div>
       <ScrollReveal
         immediate
         className="v2-hero-inner relative z-[1] mx-auto w-full max-w-[1180px] grid items-start gap-8 lg:grid-cols-[minmax(0,1.06fr)_minmax(440px,520px)] lg:items-stretch lg:gap-[clamp(2rem,3.25vw,3rem)]"
@@ -46,7 +36,7 @@ export function Hero() {
             <h1 data-motion className="v2-hero-title m-0 pb-0 font-normal text-balance">
               Set up your business in India, <em className="italic text-[#d5360c]">without the guesswork.</em>
             </h1>
-            <p data-motion className="v2-hero-lede mt-4 mb-0 sm:mt-5">
+            <p data-motion className="mt-4 mb-0 text-lg leading-relaxed sm:mt-5">
               From choosing the right structure to incorporation, registrations, RBI reporting and yearly compliance, one Chartered Accountant-led team handles your Indian entity end to end.
             </p>
             <div data-motion className="v2-hero-actions mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
@@ -66,24 +56,28 @@ export function Hero() {
 
 export function WhyIndia() {
   return (
-    <section id="why-india" className="v2-why-india relative isolate overflow-hidden scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
-      <div className="v2-bleed-media" aria-hidden="true">
-        <Image
-          src="/images/why-india-bg.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_35%]"
-        />
-      </div>
+    <section id="why-india" className="v2-why-india relative isolate overflow-hidden scroll-mt-28 px-5 pt-[42px] pb-14 sm:px-8 sm:pt-[50px] sm:pb-20">
       <Wrap className="relative z-[1] !px-0">
-        <div data-motion className="v2-why-copy max-w-[46rem]">
-          <h2 className={display}>
-            Global capital is moving to India. <em className="italic text-[#d5360c]">US companies are leading it.</em>
-          </h2>
-          <p className="mt-6 mb-0 text-lg leading-relaxed text-[#111111]">
-            India drew record foreign investment last year, from more countries than ever before, and has opened most sectors to full foreign ownership. For US companies, the door has rarely been this open.
-          </p>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,400px)] lg:gap-14">
+          <div data-motion className="v2-why-copy max-w-[46rem]">
+            <h2 className={display}>
+              Global capital is moving to India. <em className="italic text-[#d5360c]">US companies are leading it.</em>
+            </h2>
+            <p className="mt-6 mb-0 text-lg leading-relaxed text-[#111111]">
+              India drew record foreign investment last year, from more countries than ever before, and has opened most sectors to full foreign ownership. For US companies, the door has rarely been this open.
+            </p>
+          </div>
+          <div data-motion className="mx-auto flex w-full max-w-[400px] items-center justify-center lg:mx-0 lg:justify-end lg:max-w-none">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/illustrations/capital.svg"
+              alt=""
+              width={250}
+              height={199}
+              className="h-auto w-full max-w-[380px] select-none brightness-0"
+              decoding="async"
+            />
+          </div>
         </div>
         <div className="v2-why-stats mt-12 grid grid-cols-1 border-t border-[#111111] sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat) => (
@@ -110,7 +104,7 @@ export function WhyIndia() {
             <PillLink href="#consult">Talk to an advisor</PillLink>
           </div>
         </div>
-        <p className="v2-why-foot mt-10 mb-0 max-w-[70ch] text-sm leading-relaxed text-[#111111]">
+        <p className="v2-why-foot mt-4 mb-0 max-w-[70ch] text-sm leading-relaxed text-[#111111]">
           Source: Ministry of Commerce &amp; Industry, Government of India,{" "}
           <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2131716" target="_blank" rel="noopener" className="underline underline-offset-2">
             press release on FDI inflows for FY 2024–25
@@ -124,38 +118,38 @@ export function WhyIndia() {
 
 export function Intro() {
   return (
-    <section className="px-5 py-8 sm:px-8 sm:pb-20">
+    <section className="px-5 pt-5 pb-10 sm:px-8 sm:pt-0 sm:-mt-[50px] sm:pb-20">
       <Wrap className="!px-0">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,440px)] lg:gap-14">
+        <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,440px)] lg:gap-14">
           <div data-motion>
             <h2 className={`${display} max-w-[14ch]`}>
               India is a big opportunity. <em className="italic text-[#d5360c]">The paperwork shouldn&apos;t slow you down.</em>
             </h2>
-            <p className="mt-6 mb-0 max-w-[28ch] text-lg leading-snug">One team for the whole filing</p>
-            <p className="mt-4 mb-0 max-w-[46rem] text-lg leading-relaxed text-[#111111]">
+            <p className="mt-4 mb-0 max-w-[28ch] text-base leading-snug sm:mt-6 sm:text-lg">One team for the whole filing</p>
+            <p className="mt-3 mb-0 max-w-[46rem] text-base leading-relaxed text-[#111111] sm:mt-4 sm:text-lg">
               Setting up in India means company law, foreign-investment rules, tax registrations and RBI reporting, each with its own forms and deadlines. Most foreign companies end up juggling a lawyer, an accountant and a filing agent. We bring it under one roof.
             </p>
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               <PillLink href="#how">See how it works</PillLink>
             </div>
           </div>
-          <div data-motion className="mx-auto flex w-full max-w-[420px] items-center justify-center lg:mx-0 lg:justify-end lg:max-w-none">
+          <div data-motion className="mx-auto flex w-full max-w-[280px] items-center justify-center sm:max-w-[420px] lg:mx-0 lg:justify-end lg:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/illustrations/filing.svg"
               alt=""
               width={250}
               height={228}
-              className="h-auto w-full max-w-[400px] select-none"
+              className="h-auto w-full max-w-[240px] select-none sm:max-w-[400px]"
               decoding="async"
             />
           </div>
         </div>
-        <div className="mt-16 grid gap-10 border-t border-[#111111] pt-10 md:grid-cols-3">
+        <div className="mt-10 grid gap-7 border-t border-[#111111] pt-8 sm:mt-16 sm:gap-10 sm:pt-10 md:grid-cols-3">
           {points.map((point) => (
             <div data-motion key={point.title}>
-              <h3 className="m-0 text-[1.45rem] leading-tight font-normal tracking-[-0.03em]">{point.title}</h3>
-              <p className="mt-3 mb-0 text-base leading-relaxed text-[#111111]">{point.body}</p>
+              <h3 className="m-0 text-[1.3rem] leading-tight font-normal tracking-[-0.03em] sm:text-[1.45rem]">{point.title}</h3>
+              <p className="mt-2.5 mb-0 text-[0.9375rem] leading-relaxed text-[#111111] sm:mt-3 sm:text-base">{point.body}</p>
             </div>
           ))}
         </div>
@@ -166,7 +160,7 @@ export function Intro() {
 
 export function WhoWeHelp() {
   return (
-    <section className="px-5 py-14 sm:px-8 sm:py-20">
+    <section className="px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <Wrap className="!px-0">
         <h2 data-motion className={`${display} mx-0`}>
           Built for companies <em className="italic text-[#d5360c]">expanding into India</em>
@@ -194,8 +188,8 @@ export function WhoWeHelp() {
 
 export function Roadmap() {
   return (
-    <section id="how" className="scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
-      <div className="mx-auto w-full max-w-[840px] text-center">
+    <section id="how" className="scroll-mt-28 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
+      <div data-motion className="mx-auto w-full max-w-[840px] text-center">
         <h2 className="m-0 pb-1 text-[clamp(2.25rem,3.6vw,3.35rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance">
           Your India entry, <em className="italic text-[#d5360c]">step by step</em>
         </h2>
@@ -203,15 +197,19 @@ export function Roadmap() {
           A clear path from your first call to a fully operational, compliant Indian entity. Most of it happens online, so you usually don&apos;t need to travel to India.
         </p>
       </div>
-      <RoadmapWheel />
-      <RoadmapClose />
+      <div data-motion>
+        <RoadmapWheel />
+      </div>
+      <div data-motion>
+        <RoadmapClose />
+      </div>
     </section>
   );
 }
 
 export function Structures() {
   return (
-    <section id="structures" className="scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
+    <section id="structures" className="scroll-mt-28 px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-20">
       <div data-motion className="mx-auto w-full max-w-[46rem] text-center">
         <h2 className="m-0 text-[clamp(2.25rem,3.6vw,3.35rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance">
           The right entity <em className="italic text-[#d5360c]">for your India plans</em>
@@ -221,9 +219,6 @@ export function Structures() {
         </p>
       </div>
       <EntityStack />
-      <p data-motion className="mx-auto mt-10 mb-0 max-w-[40rem] text-center text-sm leading-relaxed text-[#111111]">
-        Sector rules and approval requirements vary. We confirm what applies to your business before you commit.
-      </p>
     </section>
   );
 }
@@ -248,14 +243,11 @@ const reasonMeta = [
 
 export function WhyUs() {
   return (
-    <section className="v2-reach px-5 py-14 sm:px-8 sm:py-20">
+    <section className="v2-reach px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <Wrap className="!px-0">
         <h2 data-motion className={`v2-reach-title ${display}`}>
           An advisor you can <em className="italic text-[#d5360c]">actually reach</em>
         </h2>
-        <p data-motion className="v2-reach-lede mt-6 mb-0 max-w-[46rem] text-lg leading-relaxed text-[#111111]">
-          Named Chartered Accountants, a written scope, and calls during US business hours.
-        </p>
         <div className="v2-reach-grid mt-12">
           {reasons.map((reason, index) => {
             const Icon = reasonIcons[reason.icon];
@@ -292,7 +284,7 @@ export function WhyUs() {
 
 export function FinalCta() {
   return (
-    <section className="px-5 py-14 sm:px-8 sm:py-20">
+    <section className="px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 lg:grid-cols-[minmax(0,1.06fr)_minmax(440px,520px)] lg:gap-[clamp(2rem,3.25vw,3rem)]">
         <div data-motion>
           <h2 className="m-0 max-w-[12ch] text-[clamp(2.25rem,3.6vw,3.35rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance">
@@ -315,7 +307,7 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#111111] px-5 pt-16 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] text-sm leading-relaxed sm:px-8 sm:pb-12">
+    <footer className="border-t border-[#111111] px-5 pt-16 pb-[calc(8.25rem+env(safe-area-inset-bottom,0px))] text-sm leading-relaxed sm:px-8 sm:pb-12">
       <ScrollReveal className="mx-auto grid w-full max-w-[1180px] gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div data-motion>
           <a href="#top" aria-label="Easync Compliances home" className="inline-flex no-underline">
@@ -341,7 +333,9 @@ export function Footer() {
         ))}
       </ScrollReveal>
       <div className="mx-auto mt-10 w-full max-w-[1180px] border-t border-[#111111] pt-6 text-[0.8125rem] leading-relaxed text-[#111111]">
-        © 2026 Easync Compliances. Information on this page is general in nature and is not legal or tax advice. Regulatory requirements, approvals and timelines depend on the facts of each case and the decisions of the relevant authorities; no outcome is guaranteed.
+        © 2026 Easync Compliances Private Limited | CIN: U74990MH2020PTC334456
+        <br />
+        Information on this page is general in nature and is not legal or tax advice. Regulatory requirements, approvals and timelines depend on the facts of each case and the decisions of the relevant authorities; no outcome is guaranteed.
       </div>
     </footer>
   );

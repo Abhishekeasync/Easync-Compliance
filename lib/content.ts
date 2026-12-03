@@ -25,9 +25,7 @@ export const timelines = ["Within 1 month", "1–3 months", "3–6 months", "Jus
 export const proof = [
   "Led by CAs, Lawyers and Professionals",
   "FEMA & RBI-compliant setup",
-  "One team for setup and compliance",
   "Expert Team for Setup and Compliance",
-  "Dedicated Team for Your Setup",
 ] as const;
 
 export const stats = [
@@ -628,7 +626,7 @@ export const footer = {
       title: "Contact",
       links: [
         { href: "mailto:[EMAIL]", label: "[EMAIL]" },
-        { href: "tel:[PHONE]", label: "[PHONE]" },
+        { href: "tel:+918796444271", label: "+91 87964 44271" },
         { href: "/privacy", label: "Privacy policy" },
         { href: "/terms", label: "Terms" },
       ],

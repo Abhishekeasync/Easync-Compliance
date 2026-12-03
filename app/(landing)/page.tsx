@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <>
       <Nav />
-      <main id="top">
+      <main id="top" className="pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pb-0">
         <Hero />
         <Marquee />
         <ScrollReveal>

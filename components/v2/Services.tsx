@@ -83,18 +83,18 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
           toggleFlip();
         }
       }}
-      className="features_card group relative min-h-[370px] cursor-pointer [perspective:1000px] focus:outline-none"
+      className="features_card group relative min-h-[250px] sm:min-h-[340px] cursor-pointer [perspective:1000px] focus:outline-none"
     >
       <div
-        className={`relative h-full min-h-[370px] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
+        className={`relative h-full min-h-[250px] sm:min-h-[340px] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
           isFlipped ? "[transform:rotateY(180deg)]" : ""
         }`}
       >
         {/* Front Face */}
         <div
-          className={`flex h-full min-h-[370px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.04),0_8px_24px_rgba(17,17,17,0.03)] transition-shadow duration-300 ease-out [backface-visibility:hidden] group-hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] ${theme.surface} ${theme.border}`}
+          className={`flex h-full min-h-[250px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.04),0_8px_24px_rgba(17,17,17,0.03)] transition-shadow duration-300 ease-out [backface-visibility:hidden] group-hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] ${theme.surface} ${theme.border}`}
         >
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-2.5 sm:gap-3.5">
             <div className="flex items-center justify-between gap-2">
               {card.note ? (
                 <span
@@ -105,27 +105,24 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
               ) : (
                 <span />
               )}
-
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#111111]/12 bg-[#111111]/[0.03] px-2.5 py-1 text-[0.7rem] font-semibold text-[#111111]/65">
-                Details
-              </span>
             </div>
 
             <h3 className="m-0 pt-1 text-[clamp(1.28rem,1.75vw,1.55rem)] font-semibold leading-[1.18] tracking-[-0.025em] font-[family-name:var(--font-v2),sans-serif] text-[#111111]">
               {card.title}
             </h3>
 
-            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-[0.94rem] font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70">
+            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-lg font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70">
               {card.desc}
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#111111]/8 pt-3.5 text-[0.76rem] font-medium text-[#111111]/55">
-            <span className="inline-flex items-center gap-1.5">
-              <span className={`size-1.5 rounded-full ${theme.accent}`} />
-              {card.items.length} deliverables included
+          <div className="mt-4 flex items-center justify-center border-t border-[#111111]/8 pt-3.5 font-[family-name:var(--font-v2),sans-serif] text-[0.75rem] font-medium">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+              Flip for details
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                →
+              </span>
             </span>
-            <span className="font-semibold text-[#111111]/70">Flip for details →</span>
           </div>
         </div>
 
@@ -144,7 +141,7 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
             </span>
           </div>
 
-          <ul className="m-0 my-auto flex list-none flex-col gap-3 py-3 p-0 text-[0.86rem] font-medium leading-relaxed text-[#111111]/80">
+          <ul className="m-0 my-auto flex list-none flex-col gap-2 py-2 p-0 text-[0.86rem] font-medium leading-relaxed text-[#111111]/80">
             {card.items.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span className={`mt-2 size-1.5 shrink-0 rounded-full ${theme.accent}`} />
@@ -153,9 +150,11 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
             ))}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-[#111111]/8 pt-3.5 text-[0.76rem] font-medium text-[#111111]/55">
-            <span>{card.note || "Scope"}</span>
-            <span className="font-semibold text-[#111111]/70">Click to flip back ↺</span>
+          <div className="flex items-center justify-center border-t border-[#111111]/8 pt-3.5 text-[0.75rem] font-medium">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+              Click to flip back
+              <span aria-hidden="true">↺</span>
+            </span>
           </div>
         </div>
       </div>
@@ -337,16 +336,19 @@ export function Services() {
   };
 
   return (
-    <section ref={sectionRef} id="services" className="scroll-mt-28 px-5 py-14 sm:px-8 sm:py-20">
+    <section ref={sectionRef} id="services" className="scroll-mt-28 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <div className="mx-auto w-full max-w-[1360px]">
         {/* Section Header */}
         <div className="mb-14 flex flex-col gap-5 border-b border-[#111111]/10 pb-10 sm:mb-20 sm:pb-12">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <h2 className="m-0 max-w-[18ch] text-[clamp(2.25rem,3.6vw,3.35rem)] font-normal leading-[1.05] tracking-[-0.03em] text-[#111111] text-balance font-[family-name:var(--font-fraunces),Georgia,serif]">
               Everything your Indian entity needs, <em className="italic text-[#d5360c]">under one roof</em>
             </h2>
-            <p className="m-0 max-w-[34rem] text-base leading-relaxed text-[#111111]/75 sm:text-lg font-[family-name:var(--font-v2),sans-serif]">
-              Setup is only the start. Once you&apos;re operating, we handle governance, tax, accounting, transactions and legal work, so you never have to find a new advisor.
+            <p className="m-0 max-w-[32rem] text-[1.05rem] leading-[1.55] tracking-[-0.01em] text-[#111111]/68 text-pretty sm:text-[1.2rem] lg:pb-1 font-[family-name:var(--font-v2),sans-serif]">
+              <span className="font-bold text-[#d5360c]">Setup is only the start.</span>{" "}
+              Once you&apos;re operating, we handle governance, tax, accounting, transactions, and legal work,
+              <br />
+              so you never have to find a new advisor.
             </p>
           </div>
         </div>
@@ -385,7 +387,7 @@ export function Services() {
                     {stage.title}
                   </h3>
 
-                  <p className="m-0 max-w-[30ch] text-[0.94rem] leading-relaxed font-normal text-[#111111]/70 font-[family-name:var(--font-v2),sans-serif]">
+                  <p className="m-0 max-w-[30ch] text-lg leading-relaxed font-normal text-[#111111]/70 font-[family-name:var(--font-v2),sans-serif]">
                     {stage.description}
                   </p>
 

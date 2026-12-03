@@ -78,154 +78,10 @@
   padding-bottom: clamp(0.65rem, 1.25vh, 1rem);
 }
 
-.v2-bleed-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.v2-bleed-media img {
-  object-fit: cover;
-  object-position: center 40%;
-  filter: saturate(0.78) contrast(0.96) brightness(1.04);
-  transform: scale(1.015);
-}
-
-.v2-bleed-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      100deg,
-      color-mix(in srgb, #f0f0f0 82%, transparent) 0%,
-      color-mix(in srgb, #f0f0f0 58%, transparent) 38%,
-      color-mix(in srgb, #f0f0f0 48%, transparent) 62%,
-      color-mix(in srgb, #f0f0f0 68%, transparent) 100%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, #f0f0f0 42%, transparent) 0%,
-      color-mix(in srgb, #f0f0f0 28%, transparent) 42%,
-      color-mix(in srgb, #f0f0f0 72%, transparent) 82%,
-      #f0f0f0 100%
-    );
-}
-
 .v2-why-india {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-
-.v2-why-india .v2-bleed-media img {
-  object-position: center 35%;
-  filter: saturate(0.75) contrast(1) brightness(1.02);
-}
-
-.v2-why-india .v2-bleed-media::after {
-  background:
-    linear-gradient(
-      105deg,
-      color-mix(in srgb, #f0f0f0 62%, transparent) 0%,
-      color-mix(in srgb, #f0f0f0 28%, transparent) 48%,
-      color-mix(in srgb, #f0f0f0 18%, transparent) 78%,
-      color-mix(in srgb, #f0f0f0 34%, transparent) 100%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, #f0f0f0 22%, transparent) 0%,
-      color-mix(in srgb, #f0f0f0 12%, transparent) 45%,
-      color-mix(in srgb, #f0f0f0 55%, transparent) 88%,
-      #f0f0f0 100%
-    );
-}
-
-.v2-why-copy,
-.v2-why-stats,
-.v2-why-foot {
-  position: relative;
-  z-index: 1;
-}
-
-.v2-why-copy::before,
-.v2-why-stats::before,
-.v2-why-foot::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 1.35rem;
-  background: color-mix(in srgb, #f0f0f0 86%, transparent);
-  box-shadow: 0 0 40px 24px color-mix(in srgb, #f0f0f0 62%, transparent);
-  pointer-events: none;
-}
-
-.v2-why-copy::before {
-  inset: -0.85rem -1.15rem -1.1rem;
-}
-
-.v2-why-stats::before {
-  inset: -0.45rem -0.9rem -0.6rem;
-}
-
-.v2-why-foot::before {
-  inset: -0.55rem -0.95rem;
-}
-
-/* Phone / tablet: full-width stack — wash vertically, keep type readable */
-@media (max-width: 1023px) {
-  .v2-bleed-media img {
-    object-position: center 30%;
-    transform: none;
-  }
-
-  .v2-bleed-media::after {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, #f0f0f0 78%, transparent) 0%,
-        color-mix(in srgb, #f0f0f0 62%, transparent) 32%,
-        color-mix(in srgb, #f0f0f0 68%, transparent) 68%,
-        #f0f0f0 100%
-      );
-  }
-
-  .v2-why-india .v2-bleed-media img {
-    object-position: center 42%;
-  }
-
-  .v2-why-india .v2-bleed-media::after {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, #f0f0f0 58%, transparent) 0%,
-        color-mix(in srgb, #f0f0f0 36%, transparent) 26%,
-        color-mix(in srgb, #f0f0f0 48%, transparent) 58%,
-        color-mix(in srgb, #f0f0f0 78%, transparent) 88%,
-        #f0f0f0 100%
-      );
-  }
-
-  .v2-why-copy::before,
-  .v2-why-stats::before,
-  .v2-why-foot::before {
-    border-radius: 1rem;
-    background: color-mix(in srgb, #f0f0f0 92%, transparent);
-    box-shadow: 0 0 26px 14px color-mix(in srgb, #f0f0f0 72%, transparent);
-  }
-
-  .v2-why-copy::before {
-    inset: -0.55rem -0.4rem -0.7rem;
-  }
-
-  .v2-why-stats::before {
-    inset: -0.25rem -0.35rem -0.4rem;
-  }
-
-  .v2-why-foot::before {
-    inset: -0.4rem -0.35rem;
-  }
 }
 
 @media (min-width: 640px) {
@@ -245,7 +101,7 @@
     padding-bottom: clamp(0.5rem, 0.9vh, 0.85rem);
   }
 
-  .v2-hero > * {
+  .v2-hero>* {
     flex: 0 0 auto;
     width: 100%;
   }
@@ -440,6 +296,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -451,6 +308,7 @@
     opacity: 0;
     transform: scale(0.72);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -555,17 +413,17 @@
     align-items: stretch;
   }
 
-  .v2-hero-actions > a {
+  .v2-hero-actions>a {
     width: 100%;
     justify-content: center;
   }
 
-  .v2-hero-actions > a:has(.size-9) {
+  .v2-hero-actions>a:has(.size-9) {
     justify-content: space-between;
   }
 
   .v2-why-india {
-    padding-top: 2.75rem;
+    padding-top: 42px;
     padding-bottom: 2.75rem;
   }
 
@@ -588,99 +446,173 @@
   }
 }
 
-.v2-roadmap-track {
-  --wheel: 0;
-  --roadmap-scroll: 10;
-  height: calc(100dvh * var(--roadmap-scroll));
+/* ─── How-it-works steps ──────────────────────────────────────────────────── */
+
+.v2-steps {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28rem;
+  padding-top: 0.5rem;
 }
 
-.v2-roadmap-entry {
-  height: 40vh;
+.v2-step {
+  contain: layout style;
 }
 
-.v2-roadmap-pin {
-  position: sticky;
-  top: 0;
-  display: grid;
-  height: 100dvh;
-  place-items: center;
-  overflow: hidden;
-  contain: paint;
-}
-
-.v2-roadmap-wheel {
+.v2-step-card {
   position: relative;
-  display: grid;
-  width: min(440px, 86vw);
-  transform: rotate(calc(var(--wheel) * 1deg));
-  transform-origin: 50% 1300px;
-  container-type: inline-size;
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid rgb(17 17 17 / 10%);
+  background: rgb(255 255 255 / 80%);
+  padding: 1.25rem;
+  text-align: left;
+  box-shadow: 0 2px 10px rgb(17 17 17 / 2%);
+  transition:
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.v2-roadmap-ring {
-  position: absolute;
-  top: 1300px;
-  left: 50%;
-  width: 2400px;
-  height: 2400px;
-  margin-top: -1200px;
-  margin-left: -1200px;
-  color: #111111;
-  pointer-events: none;
+@media (min-width: 640px) {
+  .v2-step-card {
+    padding: 1.5rem;
+  }
 }
 
-.v2-roadmap-card {
-  --roll: clamp(-1, var(--i) + var(--wheel) / 40, 1);
-  grid-area: 1 / 1;
-  transform: rotate(calc(var(--i) * 40deg));
-  transform-origin: 50% 1300px;
-}
-
-.v2-roadmap-reel {
-  position: relative;
-  height: 14.25rem;
-  margin: 0.55rem 0.55rem 0;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid #111111;
-  background: var(--tone, #f0f0f0);
-  color: #111111;
-}
-
-.v2-roadmap-digit {
-  --period: 0.8em;
-  position: absolute;
-  bottom: -0.08em;
-  font-family: var(--font-v2), "Segoe UI", sans-serif;
-  font-size: min(78cqi, 21.5rem);
-  font-weight: 600;
-  font-style: normal;
-  line-height: 0.68;
-  letter-spacing: -0.065em;
+.v2-step-num {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #f6f5f3;
+  padding-inline: 0.75rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  color: rgb(17 17 17 / 70%);
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v2-step-icon {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(17 17 17 / 8%);
+  background: #f6f5f3;
+  color: rgb(17 17 17 / 65%);
+  transition:
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v2-step-title {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: #111111;
-  translate: 0 calc(var(--roll) * var(--period));
 }
 
-.v2-roadmap-digit::before,
-.v2-roadmap-digit::after {
-  content: attr(data-reel);
-  position: absolute;
-  left: 0;
-  top: calc(var(--period) * -1);
+.v2-step-body {
+  margin: 0.625rem 0 0;
+  font-family: var(--font-v2), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgb(17 17 17 / 68%);
+  text-wrap: pretty;
 }
 
-.v2-roadmap-digit::after {
-  top: var(--period);
+.v2-step-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(17 17 17 / 8%);
 }
 
-.v2-roadmap-digit--tens {
-  left: 0.04em;
-  translate: 0 calc(var(--roll) * abs(var(--roll)) * var(--period));
+.v2-step-progress {
+  display: block;
+  height: 0.375rem;
+  width: 0.75rem;
+  border-radius: 9999px;
+  background: rgb(17 17 17 / 15%);
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.v2-roadmap-digit--ones {
-  left: 0.62em;
+.v2-step-label {
+  font-family: var(--font-v2), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(17 17 17 / 45%);
+}
+
+/* Active: checked when idle; hovered / focused step wins while interacting */
+.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card,
+.v2-step:hover .v2-step-card,
+.v2-step:focus-within .v2-step-card {
+  transform: translateY(-0.25rem);
+  border-color: rgb(213 54 12 / 35%);
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgb(17 17 17 / 7%);
+}
+
+.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-num,
+.v2-step:hover .v2-step-num,
+.v2-step:focus-within .v2-step-num {
+  background: #d5360c;
+  color: #ffffff;
+}
+
+.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-icon,
+.v2-step:hover .v2-step-icon,
+.v2-step:focus-within .v2-step-icon {
+  border-color: rgb(213 54 12 / 20%);
+  background: rgb(213 54 12 / 8%);
+  color: #d5360c;
+}
+
+.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-progress,
+.v2-step:hover .v2-step-progress,
+.v2-step:focus-within .v2-step-progress {
+  width: 2rem;
+  background: #d5360c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .v2-step-card,
+  .v2-step-num,
+  .v2-step-icon,
+  .v2-step-progress {
+    transition: none;
+  }
+
+  .v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card,
+  .v2-step:hover .v2-step-card,
+  .v2-step:focus-within .v2-step-card {
+    transform: none;
+  }
 }
 
 .v2-entity-mock {
@@ -718,50 +650,6 @@
     display: none;
   }
 
-  .v2-roadmap-track {
-    height: auto;
-  }
-
-  .v2-roadmap-entry {
-    display: none;
-  }
-
-  .v2-roadmap-pin {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: 0 1.25rem 2rem;
-  }
-
-  .v2-roadmap-wheel {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: min(640px, 100%);
-    margin-inline: auto;
-    transform: none;
-  }
-
-  .v2-roadmap-card {
-    --roll: 0;
-    transform: none;
-  }
-
-  .v2-roadmap-digit,
-  .v2-roadmap-digit--tens,
-  .v2-roadmap-digit--ones {
-    translate: none;
-  }
-
-  .v2-roadmap-digit::before,
-  .v2-roadmap-digit::after {
-    content: none;
-  }
-
-  .v2-roadmap-ring {
-    display: none;
-  }
-
   .v2-marquee-track {
     will-change: auto;
   }
@@ -770,11 +658,11 @@
     animation: none;
   }
 
-  .v2-rope > span {
+  .v2-rope>span {
     transition: none;
   }
 
-  .v2-rope > span:last-child {
+  .v2-rope>span:last-child {
     display: none;
   }
 }
@@ -786,23 +674,23 @@
   line-height: 1.15;
 }
 
-.v2-rope > span {
+.v2-rope>span {
   grid-area: 1 / 1;
   display: block;
   transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.v2-rope > span:last-child {
+.v2-rope>span:last-child {
   transform: translateY(115%);
 }
 
-.group:hover .v2-rope > span:first-child,
-.group:focus-visible .v2-rope > span:first-child {
+.group:hover .v2-rope>span:first-child,
+.group:focus-visible .v2-rope>span:first-child {
   transform: translateY(-115%);
 }
 
-.group:hover .v2-rope > span:last-child,
-.group:focus-visible .v2-rope > span:last-child {
+.group:hover .v2-rope>span:last-child,
+.group:focus-visible .v2-rope>span:last-child {
   transform: translateY(0);
   transition-delay: 0.05s;
 }
@@ -1286,8 +1174,7 @@
     --nav-h: calc(4.125rem * var(--heard-fit));
     --edge: calc(1.15rem * var(--heard-fit));
     --radius: calc(1.35rem * var(--heard-fit));
-    padding: calc(clamp(3.5rem, 6.5vh, 8.25rem) * var(--heard-fit)) 0
-      calc(clamp(2.75rem, 4.5vh, 6.5rem) * var(--heard-fit));
+    padding: calc(clamp(3.5rem, 6.5vh, 8.25rem) * var(--heard-fit)) 0 calc(clamp(2.75rem, 4.5vh, 6.5rem) * var(--heard-fit));
   }
 
   .v2-heard-heading {
@@ -1305,14 +1192,12 @@
   }
 
   .v2-heard-plate--quote {
-    padding: calc(1.85rem * var(--heard-fit)) calc(1.85rem * var(--heard-fit))
-      calc(2.6rem * var(--heard-fit));
+    padding: calc(1.85rem * var(--heard-fit)) calc(1.85rem * var(--heard-fit)) calc(2.6rem * var(--heard-fit));
   }
 
   .v2-heard-plate--foot {
     gap: calc(0.9rem * var(--heard-fit));
-    padding: calc(1.5rem * var(--heard-fit)) calc(1.85rem * var(--heard-fit))
-      calc(1.7rem * var(--heard-fit));
+    padding: calc(1.5rem * var(--heard-fit)) calc(1.85rem * var(--heard-fit)) calc(1.7rem * var(--heard-fit));
   }
 
   .v2-heard-title {
@@ -1335,6 +1220,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .v2-heard-track,
   .v2-heard-layer--paper,
   .v2-heard-line-in,
@@ -1348,11 +1234,6 @@
 
 
 /* ─── Advisor reach ───────────────────────────────────────────────────────── */
-
-.v2-reach {
-  padding-top: clamp(2rem, 4vh, 3.25rem);
-  padding-bottom: clamp(2rem, 4vh, 3.25rem);
-}
 
 .v2-reach-title {
   line-height: 1.12;

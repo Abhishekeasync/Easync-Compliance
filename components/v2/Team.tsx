@@ -23,7 +23,7 @@ function TeamCard({ person }: { person: TeamMember }) {
             setFlipped((prev) => !prev);
           }
         }}
-        className="group relative aspect-[3/4] w-full cursor-pointer [perspective:1200px] focus:outline-none"
+        className="group relative aspect-[4/5] sm:aspect-[3/4] w-full cursor-pointer [perspective:1200px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5360c]/50 focus-visible:ring-offset-2"
       >
         <div
           className={`relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
@@ -36,29 +36,56 @@ function TeamCard({ person }: { person: TeamMember }) {
               src={person.image}
               alt={person.alt}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
               draggable={false}
               className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
 
           {/* Back Face */}
-          <div className="absolute inset-0 flex flex-col justify-center overflow-hidden rounded-2xl border border-[#d5360c]/25 bg-[#171412] p-5 text-white shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <h3 className="font-serif text-lg leading-snug font-medium text-white">
-              {person.title}
-            </h3>
-            <p className="mt-2.5 text-[13px] leading-relaxed text-white/90">
-              {person.body}
-            </p>
+          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#524d45]/15 bg-[#f6f3ee] px-3.5 py-3.5 shadow-[0_14px_34px_rgba(23,20,18,0.08)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:px-5 sm:py-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top,rgba(213,54,12,0.1),transparent_70%)]"
+            />
+
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="mb-2 block h-[2px] w-7 rounded-full bg-[#d5360c] sm:mb-3.5"
+              />
+              <h3 className="m-0 max-w-[16ch] font-[family-name:var(--font-fraunces),Georgia,serif] text-[1rem] leading-[1.2] font-normal tracking-[-0.02em] text-[#171412] text-balance sm:text-[1.08rem] sm:leading-[1.22]">
+                {person.title}
+              </h3>
+              <p className="mt-2 mb-0 max-w-[32ch] font-[family-name:var(--font-v2),sans-serif] text-[0.78rem] leading-[1.52] tracking-[-0.005em] text-[#524d45] text-pretty sm:mt-3 sm:text-[0.8125rem] sm:leading-[1.6]">
+                {person.body}
+              </p>
+            </div>
+
+            <div className="relative mt-2.5 flex items-center justify-between gap-2 sm:mt-6 sm:gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px flex-1 bg-gradient-to-r from-[#524d45]/20 to-transparent"
+              />
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#171412] px-2.5 py-1 font-[family-name:var(--font-v2),sans-serif] text-[0.625rem] font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[0.65rem]">
+                Flip back
+                <span aria-hidden="true">↺</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-3.5">
-        <h3 className="font-serif text-[17px] font-medium leading-snug text-[#171412]">
+      <div
+        onClick={() => setFlipped((prev) => !prev)}
+        className="mt-2.5 cursor-pointer sm:mt-3.5"
+      >
+        <h3 className="font-[family-name:var(--font-fraunces),Georgia,serif] text-[15px] font-medium leading-snug text-[#171412] sm:text-[17px]">
           {person.name}
         </h3>
-        <p className="mt-0.5 text-[13px] text-[#524d45]">{person.role}</p>
+        <p className="mt-0.5 font-[family-name:var(--font-v2),sans-serif] text-[12px] text-[#524d45] sm:text-[13px]">
+          {person.role}
+        </p>
       </div>
     </div>
   );
@@ -69,7 +96,7 @@ export function Team() {
     <section
       id="team"
       aria-label="Our Team"
-      className="scroll-mt-28 py-16 sm:py-24"
+      className="scroll-mt-28 pt-8 pb-10 sm:pt-10 sm:pb-14"
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
         {/* Heading & Subtitle */}
@@ -96,7 +123,7 @@ export function Team() {
         </div>
 
         {/* Team Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-6 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
           {team.map((person) => (
             <TeamCard key={person.name} person={person} />
           ))}

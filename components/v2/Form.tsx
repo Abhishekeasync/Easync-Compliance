@@ -1,7 +1,7 @@
 "use client";
 
 import { getDialCode, INDUSTRY_OTHER, industries, leadFormSchema, needs } from "@easync/shared";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { CountrySelect } from "@/components/v2/CountrySelect";
@@ -293,13 +293,26 @@ export function Form({
                 update("industry", next);
                 if (next !== INDUSTRY_OTHER) update("industryOther", "");
               }}
-              className={`${fieldClass(false, elevated)} appearance-none pr-10`}
+              className={`${fieldClass(false, elevated)} appearance-none ${values.industry ? "pr-16" : "pr-10"}`}
             >
               <option value="">Select one</option>
               {industries.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
+            {values.industry ? (
+              <button
+                type="button"
+                onClick={() => {
+                  update("industry", "");
+                  update("industryOther", "");
+                }}
+                aria-label="Clear selected industry"
+                className="absolute top-1/2 right-8 -translate-y-1/2 rounded p-1 text-[#525252] transition-colors hover:text-[#111111]"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
             <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden="true" />
           </div>
         </Field>
@@ -317,7 +330,7 @@ export function Form({
             />
           </Field>
         ) : null}
-        <Field id={`${fieldPrefix}-need`} label="What do you need?" required elevated={elevated} full bad={Boolean(message("need"))} message={message("need")}>
+        <Field id={`${fieldPrefix}-need`} label="How can we help you ?" required elevated={elevated} full bad={Boolean(message("need"))} message={message("need")}>
           <div className="relative">
             <select
               name="need"
