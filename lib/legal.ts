@@ -1,6 +1,6 @@
 export const legalMeta = {
   company: "Easync Compliances",
-  contactEmail: "[EMAIL]",
+  contactEmail: "info@easyncbooks.com",
   lastUpdated: "1 December 2025",
   jurisdiction: "India",
 } as const;

@@ -31,6 +31,8 @@ describe("email templates", () => {
     expect(message.text).toContain("Company: A&B");
     expect(message.text).toContain("Reference ID: lead-1");
     expect(message.text).toContain("within one business day");
+    expect(message.text).toContain("info@easyncbooks.com");
+    expect(message.html).toContain("mailto:info@easyncbooks.com");
   });
 
   it("tags a repeat from a free address and escapes the notice", () => {

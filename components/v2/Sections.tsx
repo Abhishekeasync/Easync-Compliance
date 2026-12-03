@@ -294,7 +294,7 @@ export function FinalCta() {
             Book a free, no-obligation consultation with a senior advisor. We&apos;ll recommend the right structure and give you a clear plan. Consultations are scheduled in US time zones.
           </p>
           <div className="mt-6">
-            <PillLink href="mailto:[EMAIL]">Email us</PillLink>
+            <PillLink href="mailto:info@easyncbooks.com">Email us</PillLink>
           </div>
         </div>
         <div data-motion className="v2-hero-panel p-5 sm:p-6 lg:p-7">
