@@ -12,7 +12,7 @@ function EntityVisual({ index }: { index: number }) {
   if (index === 0) {
     return (
       <div className="v2-entity-mock">
-        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/45`}>Entity status</p>
+        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/65`}>Entity status</p>
         <MotionGauge />
         <MotionChips
           items={[
@@ -27,7 +27,7 @@ function EntityVisual({ index }: { index: number }) {
   if (index === 1) {
     return (
       <div className="v2-entity-mock">
-        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/45`}>Partnership</p>
+        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/65`}>Partnership</p>
         <div className="mt-8 flex flex-wrap gap-2">
           {["Agreement", "Board seats", "Capital", "Exit terms"].map((pill) => (
             <span
@@ -40,7 +40,7 @@ function EntityVisual({ index }: { index: number }) {
         </div>
         <div className="mt-8 grid grid-cols-2 gap-2">
           <div className="v2-entity-bit rounded-xl bg-white p-4">
-            <p className={`${sans} m-0 text-[0.65rem] font-semibold text-[#111111]/40 uppercase`}>You</p>
+            <p className={`${sans} m-0 text-[0.65rem] font-semibold text-[#111111]/65 uppercase`}>You</p>
             <p className={`${sans} mt-2 mb-0 text-2xl font-bold tracking-tight text-[#111111]`}>50%</p>
           </div>
           <div className="v2-entity-bit rounded-xl bg-[#111111] p-4 text-[#f0f0f0]">
@@ -54,7 +54,7 @@ function EntityVisual({ index }: { index: number }) {
   if (index === 2) {
     return (
       <div className="v2-entity-mock">
-        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/45`}>LLP filings</p>
+        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/65`}>LLP filings</p>
         <ul className="m-0 mt-8 flex list-none flex-col gap-0 p-0">
           {["Form FiLLiP", "LLPIN issued", "DPIN for partners", "Annual Form 11"].map((row, i) => (
             <li key={row} className={`v2-entity-bit ${sans} flex items-center justify-between border-t border-[#111111]/10 py-3.5 text-[0.82rem] font-medium text-[#111111] first:border-t-0`}>
@@ -69,7 +69,7 @@ function EntityVisual({ index }: { index: number }) {
   if (index === 3) {
     return (
       <div className="v2-entity-mock">
-        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/45`}>RBI approval</p>
+        <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/65`}>RBI approval</p>
         <div className="mt-10 flex flex-col items-center gap-4">
           <span className={`v2-entity-bit ${sans} rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#111111] shadow-sm`}>Foreign parent</span>
           <div className="v2-entity-line flex h-12 w-px bg-[#111111]/25" aria-hidden />
@@ -81,7 +81,7 @@ function EntityVisual({ index }: { index: number }) {
   }
   return (
     <div className="v2-entity-mock">
-      <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/45`}>Presence type</p>
+      <p className={`${sans} m-0 text-[0.8rem] font-medium text-[#111111]/65`}>Presence type</p>
       <div className="mt-8 grid gap-2">
         {[
           { label: "Liaison", sub: "Research & networking", on: true },
@@ -238,7 +238,7 @@ export function EntityStack() {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:gap-6">
                 <p className="m-0 shrink-0 text-[clamp(1.15rem,1.8vw,1.4rem)] italic leading-none text-[#111111]">
                   {index + 1}
-                  <span className="text-[#111111]/40">/{total}</span>
+                  <span className="text-[#111111]/65">/{total}</span>
                 </p>
                 <h3
                   className={`${sans} m-0 text-[clamp(1.65rem,2.55vw,2.15rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#111111]`}

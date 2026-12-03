@@ -72,7 +72,7 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
   const toggleFlip = () => setIsFlipped((prev) => !prev);
 
   return (
-    <article
+    <div
       role="button"
       tabIndex={0}
       aria-expanded={isFlipped}
@@ -83,7 +83,7 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
           toggleFlip();
         }
       }}
-      className="features_card group relative min-h-[250px] sm:min-h-[340px] cursor-pointer [perspective:1000px] focus:outline-none"
+      className="features_card group relative min-h-[250px] sm:min-h-[340px] cursor-pointer [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5360c]/50 focus-visible:ring-offset-2"
     >
       <div
         className={`relative h-full min-h-[250px] sm:min-h-[340px] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
@@ -158,7 +158,7 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
           </div>
         </div>
       </div>
-    </article>
+    </div>
   );
 }
 
@@ -345,7 +345,7 @@ export function Services() {
               Everything your Indian entity needs, <em className="italic text-[#d5360c]">under one roof</em>
             </h2>
             <p className="m-0 max-w-[32rem] text-[1.05rem] leading-[1.55] tracking-[-0.01em] text-[#111111]/68 text-pretty sm:text-[1.2rem] lg:pb-1 font-[family-name:var(--font-v2),sans-serif]">
-              <span className="font-bold text-[#d5360c]">Setup is only the start.</span>{" "}
+              <span className="font-bold text-[#b82d08]">Setup is only the start.</span>{" "}
               Once you&apos;re operating, we handle governance, tax, accounting, transactions, and legal work,
               <br />
               so you never have to find a new advisor.
@@ -397,7 +397,7 @@ export function Services() {
                       onClick={(e) => e.stopPropagation()}
                       onKeyDown={(e) => e.stopPropagation()}
                     >
-                      <PillLink href={serviceHref} className="mt-1">
+                      <PillLink href={serviceHref} className="mt-1" aria-label={`Learn more about ${stage.title}`}>
                         Learn more
                       </PillLink>
                     </div>

@@ -30,7 +30,7 @@ export function Hero() {
       >
         <div className="v2-hero-copy flex min-h-0 flex-col lg:justify-center lg:gap-8">
           <div className="flex flex-col">
-            <p data-motion className="m-0 font-[family-name:var(--font-v2)] text-[0.8125rem] font-semibold leading-snug text-[#d5360c] sm:text-[0.875rem]">
+            <p data-motion className="m-0 font-[family-name:var(--font-v2)] text-[0.8125rem] font-semibold leading-snug text-[#b82e0a] sm:text-[0.875rem]">
               India entry for US companies, startups and founders
             </p>
             <h1 data-motion className="v2-hero-title m-0 pb-0 font-normal text-balance">
@@ -314,8 +314,9 @@ export function Footer() {
             <Image
               src="/logo/easync-compliances-black.png"
               alt="Easync Compliances"
-              width={2000}
-              height={2000}
+              width={112}
+              height={112}
+              sizes="56px"
               className="h-14 w-auto"
             />
           </a>

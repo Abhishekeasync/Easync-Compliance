@@ -63,8 +63,9 @@ export function Nav() {
           <Image
             src="/logo/easync-compliances-black.png"
             alt="Easync Compliances"
-            width={2000}
-            height={2000}
+            width={88}
+            height={88}
+            sizes="(min-width: 640px) 44px, 36px"
             priority
             className="h-9 w-auto sm:h-11"
           />
