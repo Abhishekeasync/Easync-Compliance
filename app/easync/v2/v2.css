@@ -450,177 +450,17 @@
 
 .v2-steps {
   content-visibility: auto;
-  contain-intrinsic-size: auto 28rem;
+  contain-intrinsic-size: auto 40rem;
   padding-top: 0.5rem;
 }
 
-.v2-step {
-  contain: layout style;
-}
-
-.v2-step-card {
-  position: relative;
-  display: flex;
-  width: 100%;
-  cursor: pointer;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 1rem;
-  border: 1px solid rgb(17 17 17 / 10%);
-  background: rgb(255 255 255 / 80%);
-  padding: 1.25rem;
-  text-align: left;
-  box-shadow: 0 2px 10px rgb(17 17 17 / 2%);
-  transition:
-    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 640px) {
-  .v2-step-card {
-    padding: 1.5rem;
-  }
-}
-
-.v2-step-num {
-  display: inline-flex;
-  height: 2rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: #f6f5f3;
-  padding-inline: 0.75rem;
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: rgb(17 17 17 / 70%);
-  transition:
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.v2-step-icon {
-  display: flex;
-  height: 2.5rem;
-  width: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(17 17 17 / 8%);
-  background: #f6f5f3;
-  color: rgb(17 17 17 / 65%);
-  transition:
-    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.v2-step-title {
-  margin: 1.25rem 0 0;
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: #111111;
-}
-
-.v2-step-body {
-  margin: 0.625rem 0 0;
-  font-family: var(--font-v2), sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: rgb(17 17 17 / 68%);
-  text-wrap: pretty;
-}
-
-.v2-step-foot {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgb(17 17 17 / 8%);
-}
-
-.v2-step-progress {
-  display: block;
-  height: 0.375rem;
-  width: 0.75rem;
-  border-radius: 9999px;
-  background: rgb(17 17 17 / 15%);
-  transition:
-    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.v2-step-label {
-  font-family: var(--font-v2), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgb(17 17 17 / 65%);
-}
-
-/* Active: checked when idle; hovered / focused step wins while interacting */
-.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card,
-.v2-step:hover .v2-step-card,
-.v2-step:focus-within .v2-step-card {
-  transform: translateY(-0.25rem);
-  border-color: rgb(213 54 12 / 35%);
-  background: #ffffff;
-  box-shadow: 0 14px 34px rgb(17 17 17 / 7%);
-}
-
-.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-num,
-.v2-step:hover .v2-step-num,
-.v2-step:focus-within .v2-step-num {
-  background: #d5360c;
-  color: #ffffff;
-}
-
-.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-icon,
-.v2-step:hover .v2-step-icon,
-.v2-step:focus-within .v2-step-icon {
-  border-color: rgb(213 54 12 / 20%);
-  background: rgb(213 54 12 / 8%);
-  color: #d5360c;
-}
-
-.v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card .v2-step-progress,
-.v2-step:hover .v2-step-progress,
-.v2-step:focus-within .v2-step-progress {
-  width: 2rem;
-  background: #d5360c;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .v2-step-card,
-  .v2-step-num,
-  .v2-step-icon,
-  .v2-step-progress {
-    transition: none;
-  }
-
-  .v2-steps-list:not(:has(.v2-step:hover)):not(:has(.v2-step:focus-within)) .v2-step-input:checked+.v2-step-card,
-  .v2-step:hover .v2-step-card,
-  .v2-step:focus-within .v2-step-card {
-    transform: none;
-  }
-}
-
 .v2-entity-mock {
-  width: min(100%, 24.5rem);
-  min-height: min(18.5rem, 48vw);
+  width: 100%;
+  max-width: 22rem;
+  min-height: min(17.5rem, 48vw);
   border-radius: 1.25rem;
   background: #f0f0f0;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
   box-shadow: 0 1px 0 rgb(17 17 17 / 4%);
 }
 
@@ -1483,4 +1323,17 @@ html.v2-lenis {
  */
 .v2-marquee-animate {
   will-change: transform;
+}
+
+/*
+ * Services card grid (desktop): always a 3-column matrix.
+ * Incomplete last rows stay start-aligned (e.g. 4 → 3+1, 8 → 3+3+2).
+ * Tablet/mobile keep Tailwind grid-cols-1 / sm:grid-cols-2.
+ */
+@media (min-width: 1024px) {
+  .features_grid[data-count] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: start;
+    justify-items: stretch;
+  }
 }
