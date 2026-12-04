@@ -160,7 +160,7 @@ export function Intro() {
 
 export function WhoWeHelp() {
   return (
-    <section className="px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
+    <section className="px-5 pt-1 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
       <Wrap className="!px-0">
         <h2 data-motion className={`${display} mx-0`}>
           Built for companies <em className="italic text-[#d5360c]">expanding into India</em>
@@ -284,7 +284,7 @@ export function WhyUs() {
 
 export function FinalCta() {
   return (
-    <section className="px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
+    <section className="px-5 pt-8 pb-0 sm:px-8 sm:pt-10 sm:pb-20">
       <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 lg:grid-cols-[minmax(0,1.06fr)_minmax(440px,520px)] lg:gap-[clamp(2rem,3.25vw,3rem)]">
         <div data-motion>
           <h2 className="m-0 max-w-[12ch] text-[clamp(2.25rem,3.6vw,3.35rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance">
@@ -307,8 +307,8 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#111111] px-5 pt-16 pb-[calc(8.25rem+env(safe-area-inset-bottom,0px))] text-sm leading-relaxed sm:px-8 sm:pb-12">
-      <ScrollReveal className="mx-auto grid w-full max-w-[1180px] gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
+    <footer className="border-t border-[#111111] px-5 pt-5 pb-[calc(8.25rem+env(safe-area-inset-bottom,0px))] text-sm leading-relaxed sm:px-8 sm:pt-16 sm:pb-12">
+      <ScrollReveal className="mx-auto grid w-full max-w-[1180px] gap-7 sm:gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div data-motion>
           <a href="#top" aria-label="Easync Compliances home" className="inline-flex no-underline">
             <Image
@@ -316,24 +316,26 @@ export function Footer() {
               alt="Easync Compliances"
               width={112}
               height={112}
-              sizes="56px"
-              className="h-14 w-auto"
+              sizes="(max-width: 640px) 44px, 56px"
+              className="h-11 w-auto sm:h-14"
             />
           </a>
-          <p className="mt-4 mb-0 max-w-[28ch] text-base leading-relaxed text-[#111111]">{footer.blurb}</p>
+          <p className="mt-3 mb-0 max-w-[28ch] text-[0.9375rem] leading-relaxed text-[#111111] sm:mt-4 sm:text-base">{footer.blurb}</p>
         </div>
-        {footer.columns.map((column) => (
-          <div data-motion key={column.title}>
-            <h3 className="mt-0 mb-4 text-base font-medium tracking-[-0.02em]">{column.title}</h3>
-            {column.links.map((link) => (
-              <a key={link.label} href={link.href} className="mb-2.5 block text-[#111111] no-underline hover:text-[#111111]">
-                {link.label}
-              </a>
-            ))}
-          </div>
-        ))}
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 sm:gap-8 lg:contents">
+          {footer.columns.map((column) => (
+            <div data-motion key={column.title}>
+              <h3 className="mt-0 mb-2.5 text-[0.9375rem] font-medium tracking-[-0.02em] sm:mb-4 sm:text-base">{column.title}</h3>
+              {column.links.map((link) => (
+                <a key={link.label} href={link.href} className="mb-2 block text-[0.875rem] leading-snug text-[#111111] no-underline hover:text-[#111111] sm:mb-2.5 sm:text-sm sm:leading-relaxed">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
       </ScrollReveal>
-      <div className="mx-auto mt-10 w-full max-w-[1180px] border-t border-[#111111] pt-6 text-[0.8125rem] leading-relaxed text-[#111111]">
+      <div className="mx-auto mt-8 w-full max-w-[1180px] border-t border-[#111111] pt-4 text-[0.75rem] leading-relaxed text-[#111111] sm:mt-10 sm:pt-6 sm:text-[0.8125rem]">
         © 2026 Easync Compliances Private Limited | CIN: U74990MH2020PTC334456
         <br />
         Information on this page is general in nature and is not legal or tax advice. Regulatory requirements, approvals and timelines depend on the facts of each case and the decisions of the relevant authorities; no outcome is guaranteed.

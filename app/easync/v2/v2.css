@@ -86,7 +86,8 @@
 
 @media (min-width: 640px) {
   .v2-hero {
-    padding-top: max(4rem, calc(2.65rem + 2.75vh));
+    /* Fixed pill is ~4.9rem tall. Keep the eyebrow fully below it. Desktop overrides this at 1024. */
+    padding-top: 6.5rem;
   }
 }
 

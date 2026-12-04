@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
-import { PillLink, RopeLabel } from "@/components/v2/Pill";
+import { RopeLabel } from "@/components/v2/Pill";
 
 export const THANK_YOU_NAME_KEY = "easync_thankyou_name";
 
@@ -55,15 +55,18 @@ export function FormThankYou({
       <p
         className={
           page
-            ? "m-0 max-w-[40ch] font-[family-name:var(--font-v2)] text-[1.05rem] font-medium leading-[1.55] text-[#111111]"
+            ? "m-0 max-w-[42ch] font-[family-name:var(--font-v2)] text-[1.05rem] font-medium leading-[1.55] text-[#111111]"
             : "mt-2 mb-0 max-w-[36ch] text-[0.95rem] leading-relaxed text-[#111111]"
         }
       >
-        Your consultation request is in. A senior advisor will reply within one business day.
+        We&apos;ve Received Your Enquiry!
+        <br />
+        Thank you for considering Easync Compliances.
+        <br />
+        Our team will be in touch shortly to help you navigate your business setup journey.
       </p>
 
       <div className="v2-form-thanks-actions">
-        <PillLink href="/#how">See how it works</PillLink>
         <a
           href="https://wa.me/918796444271?text=Hi%2C%20I%20just%20submitted%20a%20consultation%20request."
           target="_blank"
@@ -71,7 +74,7 @@ export function FormThankYou({
           className="group inline-flex items-center rounded-full border border-[#111111] bg-[#f0f0f0] px-5 py-3.5 text-[0.95rem] leading-none text-[#111111] no-underline transition duration-200 hover:border-[#d5360c] hover:bg-[#d5360c] hover:text-white active:scale-[0.98]"
         >
           <span className="block overflow-hidden leading-none">
-            <RopeLabel>WhatsApp us</RopeLabel>
+            <RopeLabel>Drop a Message</RopeLabel>
           </span>
         </a>
       </div>

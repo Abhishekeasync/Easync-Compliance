@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Thank you – Easync Compliances",
-  description: "Your consultation request was received. A senior advisor will reply within one business day.",
+  description: `We've Received Your Enquiry!
+Thank you for considering Easync Compliances.
+Our team will be in touch shortly to help you navigate your business setup journey.`,
   robots: { index: false, follow: false },
 };
 
@@ -13,7 +15,10 @@ export default function ThankYouPage() {
   return (
     <>
       <Nav />
-      <main id="top" className="px-5 pt-[max(7.5rem,6rem+4vh)] pb-24 sm:px-8 sm:pb-28">
+      <main
+        id="top"
+        className="px-5 pt-[max(7.5rem,6rem+4vh)] pb-24 sm:px-8 sm:pb-28"
+      >
         <div className="mx-auto w-full max-w-[560px]">
           <FormThankYou page />
         </div>
