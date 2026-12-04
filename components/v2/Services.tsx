@@ -83,22 +83,22 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
           toggleFlip();
         }
       }}
-      className="features_card group relative min-h-[250px] sm:min-h-[340px] cursor-pointer [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5360c]/50 focus-visible:ring-offset-2"
+      className="features_card group relative flex h-full cursor-pointer [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5360c]/50 focus-visible:ring-offset-2"
     >
       <div
-        className={`relative h-full min-h-[250px] sm:min-h-[340px] w-full transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
+        className={`grid h-full w-full flex-1 transition-transform duration-500 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${
           isFlipped ? "[transform:rotateY(180deg)]" : ""
         }`}
       >
         {/* Front Face */}
         <div
-          className={`flex h-full min-h-[250px] sm:min-h-[340px] flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.04),0_8px_24px_rgba(17,17,17,0.03)] transition-shadow duration-300 ease-out [backface-visibility:hidden] group-hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] ${theme.surface} ${theme.border}`}
+          className={`col-start-1 row-start-1 flex h-full min-h-[13.5rem] flex-col justify-between overflow-hidden rounded-[22px] border p-4 text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.04),0_8px_24px_rgba(17,17,17,0.03)] transition-shadow duration-300 ease-out [backface-visibility:hidden] group-hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] sm:min-h-[340px] sm:p-6 ${theme.surface} ${theme.border}`}
         >
-          <div className="flex flex-col gap-2.5 sm:gap-3.5">
+          <div className="flex flex-col gap-2 sm:gap-3.5">
             <div className="flex items-center justify-between gap-2">
               {card.note ? (
                 <span
-                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-[family-name:var(--font-v2),sans-serif] text-[0.68rem] font-semibold tracking-wider uppercase ${theme.badge}`}
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 font-[family-name:var(--font-v2),sans-serif] text-[0.625rem] font-semibold tracking-wider uppercase sm:px-2.5 sm:text-[0.68rem] ${theme.badge}`}
                 >
                   {card.note}
                 </span>
@@ -107,17 +107,17 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
               )}
             </div>
 
-            <h3 className="m-0 pt-1 text-[clamp(1.28rem,1.75vw,1.55rem)] font-semibold leading-[1.18] tracking-[-0.025em] font-[family-name:var(--font-v2),sans-serif] text-[#111111]">
+            <h3 className="m-0 pt-0.5 text-[1.05rem] font-semibold leading-[1.2] tracking-[-0.025em] font-[family-name:var(--font-v2),sans-serif] text-[#111111] sm:pt-1 sm:text-[clamp(1.28rem,1.75vw,1.55rem)]">
               {card.title}
             </h3>
 
-            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-[0.95rem] font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70 sm:text-[1.02rem]">
+            <div className="features_card-desc m-0 font-[family-name:var(--font-v2),sans-serif] text-[0.8125rem] font-normal leading-relaxed tracking-[-0.005em] text-[#111111]/70 sm:text-[1.02rem]">
               {card.desc}
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-center border-t border-[#111111]/8 pt-3.5 font-[family-name:var(--font-v2),sans-serif] text-[0.75rem] font-medium">
-            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c]">
+          <div className="mt-3 flex items-center justify-center border-t border-[#111111]/8 pt-3 font-[family-name:var(--font-v2),sans-serif] text-[0.6875rem] font-medium sm:mt-4 sm:pt-3.5 sm:text-[0.75rem]">
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#111111] px-3 py-1 font-semibold tracking-[-0.01em] text-white transition-colors duration-200 group-hover:bg-[#d5360c] sm:px-4 sm:py-1.5">
               Flip for details
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
                 →
@@ -128,30 +128,30 @@ function ServiceCardComponent({ card }: { card: ServiceCardItem }) {
 
         {/* Back Face */}
         <div
-          className={`absolute inset-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-[22px] border p-5 sm:p-6 font-[family-name:var(--font-v2),sans-serif] text-[#111111] shadow-[0_14px_34px_rgba(17,17,17,0.08)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${theme.surface} ${theme.border}`}
+          className={`col-start-1 row-start-1 flex h-full min-h-[13.5rem] flex-col justify-between overflow-hidden rounded-[22px] border p-4 font-[family-name:var(--font-v2),sans-serif] text-[#111111] shadow-[0_14px_34px_rgba(17,17,17,0.08)] [backface-visibility:hidden] [transform:rotateY(180deg)] sm:min-h-[340px] sm:p-6 ${theme.surface} ${theme.border}`}
         >
           <div className="flex items-start justify-between gap-2">
-            <h3 className="m-0 min-w-0 text-[1.12rem] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
+            <h3 className="m-0 min-w-0 text-[0.95rem] font-semibold leading-snug tracking-[-0.02em] text-[#111111] sm:text-[1.12rem]">
               {card.title}
             </h3>
             <span
-              className={`shrink-0 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase ${theme.badge}`}
+              className={`shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-[0.6rem] font-semibold tracking-wider uppercase sm:px-2.5 sm:text-[0.65rem] ${theme.badge}`}
             >
               Included
             </span>
           </div>
 
-          <ul className="m-0 my-auto flex list-none flex-col gap-2.5 py-3 p-0 text-[0.86rem] font-medium leading-snug text-[#111111]/80">
+          <ul className="m-0 flex list-none flex-col gap-2 py-2.5 p-0 text-[0.78rem] font-medium leading-snug text-[#111111]/80 sm:my-auto sm:gap-2.5 sm:py-3 sm:text-[0.86rem]">
             {card.items.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
+              <li key={item} className="flex items-start gap-2 sm:gap-2.5">
                 <span className={`mt-[0.45em] size-1.5 shrink-0 rounded-full ${theme.accent}`} />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center justify-center border-t border-[#111111]/8 pt-3.5 text-[0.75rem] font-medium">
-            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#d5360c] px-4 py-1.5 font-semibold tracking-[-0.01em] text-white">
+          <div className="flex items-center justify-center border-t border-[#111111]/8 pt-3 text-[0.6875rem] font-medium sm:pt-3.5 sm:text-[0.75rem]">
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#d5360c] px-3 py-1 font-semibold tracking-[-0.01em] text-white sm:px-4 sm:py-1.5">
               Flip back
               <span aria-hidden="true">↺</span>
             </span>
