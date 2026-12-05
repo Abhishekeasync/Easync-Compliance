@@ -55,7 +55,7 @@ export function Nav() {
   );
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.85rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 bg-[#f0f0f0] px-3 pt-[max(0.85rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4">
       <a className="v2-skip" href="#top">
         Skip to content
       </a>
