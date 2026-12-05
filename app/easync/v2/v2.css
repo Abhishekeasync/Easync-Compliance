@@ -98,7 +98,8 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: max(3.15rem, calc(2.1rem + 2.25vh));
+    justify-content: safe center;
+    padding-top: 6.5rem;
     padding-bottom: clamp(0.5rem, 0.9vh, 0.85rem);
   }
 
@@ -318,8 +319,9 @@
 
 @media (min-width: 1024px) {
   .v2-hero {
-    --hero-fit: clamp(0.82, calc((88dvh - 3.15rem) / 52rem), 1);
-    padding-top: calc(max(3.15rem, calc(2.1rem + 2.25vh)) * var(--hero-fit));
+    /* Floor matches the fixed nav. Scaling this down tucks the form under the pill. */
+    --hero-fit: clamp(0.82, calc((88dvh - 6.5rem) / 52rem), 1);
+    padding-top: 6.5rem;
     padding-bottom: calc(clamp(0.5rem, 0.9vh, 0.85rem) * var(--hero-fit));
   }
 

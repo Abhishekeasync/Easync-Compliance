@@ -46,8 +46,12 @@ export function Hero() {
           </div>
           <ProofLines />
         </div>
-        <div data-motion className="v2-hero-panel self-stretch p-5 sm:p-6 lg:p-7">
-          <Form elevated />
+        <div
+          data-motion
+          id="consult"
+          className="v2-hero-panel scroll-mt-[calc(env(safe-area-inset-top,0px)+6.75rem)] self-stretch p-5 sm:p-6 lg:p-7"
+        >
+          <Form id="consult-form" elevated />
         </div>
       </ScrollReveal>
     </section>
