@@ -660,7 +660,7 @@ export const footer = {
     {
       title: "Contact",
       links: [
-        { href: "mailto:info@easyncbooks.com", label: "info@easyncbooks.com" },
+        { href: "mailto:Contact@easynccompliances.com", label: "Contact@easynccompliances.com" },
         { href: "tel:+918796444271", label: "+91 87964 44271" },
         { href: "/privacy", label: "Privacy policy" },
         { href: "/terms", label: "Terms" },

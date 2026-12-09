@@ -422,7 +422,16 @@
   }
 
   .v2-hero-actions>a:has(.size-9) {
-    justify-content: space-between;
+    position: relative;
+    justify-content: flex-end;
+  }
+
+  .v2-hero-actions>a:has(.size-9) .v2-rope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .v2-why-india {

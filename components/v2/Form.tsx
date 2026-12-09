@@ -353,10 +353,12 @@ export function Form({
         type="submit"
         disabled={submitting}
         aria-busy={submitting}
-        className={`group flex w-full items-center justify-between rounded-full bg-[#d5360c] py-1.5 pr-1.5 pl-5 text-left text-[0.95rem] leading-none text-white transition duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 ${elevated ? "mt-5" : "mt-4"}`}
+        className={`group relative flex w-full items-center justify-end rounded-full bg-[#d5360c] py-1.5 pr-1.5 pl-5 text-[0.95rem] leading-none text-white transition duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60 ${elevated ? "mt-5" : "mt-4"}`}
       >
-        <RopeLabel>{submitting ? "Sending…" : "Request my consultation"}</RopeLabel>
-        <span className="grid size-9 place-items-center rounded-full bg-[#111111] text-[#f0f0f0] transition duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <RopeLabel>{submitting ? "Sending…" : "Request my consultation"}</RopeLabel>
+        </span>
+        <span className="relative z-10 grid size-9 place-items-center rounded-full bg-[#111111] text-[#f0f0f0] transition duration-200 group-hover:translate-x-0.5" aria-hidden="true">
           <ArrowUpRight size={16} strokeWidth={1.75} />
         </span>
       </button>
