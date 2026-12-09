@@ -68,6 +68,16 @@ export function FormThankYou({
 
       <div className="v2-form-thanks-actions">
         <a
+          href="https://calendly.com/complianceseasync/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center rounded-full border border-[#d5360c] bg-[#d5360c] px-5 py-3.5 text-[0.95rem] leading-none text-white no-underline transition duration-200 hover:border-[#111111] hover:bg-[#111111] active:scale-[0.98]"
+        >
+          <span className="block overflow-hidden leading-none">
+            <RopeLabel>Schedule a Call</RopeLabel>
+          </span>
+        </a>
+        <a
           href="https://wa.me/918796444271?text=Hi%2C%20I%20just%20submitted%20a%20consultation%20request."
           target="_blank"
           rel="noopener noreferrer"
